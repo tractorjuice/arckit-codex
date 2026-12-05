@@ -8,6 +8,8 @@ The `/arckit:health` command scans your projects for governance artifacts that n
 
 Architecture governance artifacts have a shelf life. Research data goes stale, decisions get forgotten, review conditions go unresolved, and traceability links break as projects evolve. The health command performs a quick, non-destructive scan to surface these issues before they become problems.
 
+**Retired artifacts**: an artifact is retired when the first word of its Document Control status is `SUPERSEDED` or `ARCHIVED`, or, for an ADR only, `Rejected` or `Deprecated`. When the newest version of a document is retired, so is every older version: writing v1.1 `Rejected` retires the ADR's v1.0 `Proposed`. It is kept for the record and no longer maintained, so no finding is raised on it, and a retired ADR, review or traceability matrix doesn't count as covering a requirement. Retiring an artifact is enough to clear its findings; you don't need to re-date it.
+
 **Key principle**: The health check is a diagnostic tool, not a governance artifact. It outputs to the console and writes only `docs/health.json` for dashboard integration; it does not create project governance artifacts. Run it frequently — before governance gates, at the start of a sprint, or as part of your regular project hygiene.
 
 ---
@@ -18,7 +20,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 **Severity**: HIGH
 
-**What it means**: A research document (`ARC-*-RSCH-*.md`) has not been updated in over 6 months. Research documents contain vendor pricing, feature comparisons, market analysis, and technology assessments that change rapidly.
+**What it means**: A research document (`ARC-*-RSCH-*.md`) that is not retired has not been updated in over 6 months. Research documents contain vendor pricing, feature comparisons, market analysis, and technology assessments that change rapidly.
 
 **Why it matters**: Procurement decisions based on stale research risk cost overruns, missed alternatives, and selecting vendors whose offerings have materially changed. SaaS pricing, in particular, can shift quarterly.
 
@@ -54,7 +56,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 **Severity**: HIGH
 
-**What it means**: An HLD or DLD review was marked "APPROVED WITH CONDITIONS", but one or more conditions have no evidence of being resolved. The conditions were requirements for the approval to be valid.
+**What it means**: An HLD or DLD review was marked "APPROVED WITH CONDITIONS", but one or more conditions have no evidence of being resolved. The conditions were requirements for the approval to be valid. A review marked APPROVED, or whose verdict the check can't read, is reported the same way when its conditions section still lists blocking conditions that nothing shows as met, so a conditional approval worded unusually isn't missed.
 
 **Why it matters**: "Approved with conditions" is a conditional pass — it means the architecture can proceed but specific changes are mandatory. If conditions are never addressed, the design ships with known gaps that the review board explicitly flagged.
 
@@ -62,8 +64,8 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 1. Read the specific conditions listed in the review document
 2. For each condition:
-   - If explicitly marked as resolved in the review document: resolution is clear
-   - If addressed in implementation but not documented: document the resolution (e.g., "Addressed in DLD v2.0, Section 4.3")
+   - If it has been met, record it in a status cell, which is the only place the check reads: a Status column in the conditions table that starts "Resolved" ("Resolved in v1.1, Section 8.2"), a tick on the item, or a row with the condition's ID in a table with a Status column under a heading such as "Condition Tracking" or "Conditions verified at DLD". If the conditions table has its own Status column, update that cell too, because a tracking row that disagrees with it leaves the condition open. A table under any other heading doesn't count: an issues table that reuses the condition IDs, or one headed "Previous Review Conditions" or "Verification of v1.0 Conditions", which is about another version. For an HLD review, `/arckit:dld-review` records each condition in its HLD Condition Verification table (section 2.4) as ✅ MET, ❌ NOT MET or ❌ CONTRADICTED, and names the HLD review it checked. The check reads that table in the DLD review in the same folder as the HLD review (or its `reviews/` subfolder), only for the version it names, and where it has a row for a condition, that row decides. If the two reviews are in different folders, move them into one, because a DLD review elsewhere isn't read: two vendors' HLD reviews can share a document ID. A Status cell counts as met only when it says so without a deadline, a "no" or anything still open, and "Accepted", "Approved" or "Confirmed" on its own doesn't count, because it usually means the condition was agreed: write "Met" or "Resolved". Cells such as "Resolved by end of Q1", "Resolved – pending sign-off" or "Met (to be confirmed at sign-off)" leave the condition open
+   - If addressed in implementation but not documented: record the resolution the same way (e.g., a Status of "Addressed in DLD v2.0, Section 4.3")
    - If unclear: the health command flags it for manual verification — this is intentional, as unresolved conditions are governance risks
 3. Optionally, schedule a follow-up review with `/arckit:hld-review` or `/arckit:dld-review`
 
@@ -75,7 +77,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 **Severity**: MEDIUM
 
-**What it means**: Requirements in the REQ document are not referenced by any ADR in the same project. These requirements exist in isolation without documented architectural decisions explaining how they will be satisfied.
+**What it means**: Requirements in a REQ document that is not retired are not referenced by any ADR in the same project. These requirements exist in isolation without documented architectural decisions explaining how they will be satisfied.
 
 **Why it matters**: Not every requirement needs a dedicated ADR — straightforward requirements may be adequately covered by design reviews or traceability matrices. However, complex or contentious requirements benefit from explicit architectural decisions. This finding flags the gap for the architect to assess.
 
@@ -151,7 +153,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 **Severity**: HIGH
 
-**What it means**: An artifact's Document Control `Next Review Date` is in the past. Artifacts with status `DRAFT`, `SUPERSEDED` or `ARCHIVED` are skipped, because a review schedule applies only to an artifact in use.
+**What it means**: An artifact's Document Control `Next Review Date` is in the past. Drafts and retired artifacts are skipped, because a review schedule applies only to an artifact in use.
 
 **Why it matters**: The review cycle is a governance commitment recorded in Document Control. An approved or published artifact past its review date is still treated as authoritative, but nobody has checked that it still matches reality.
 
@@ -187,7 +189,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 **Severity**: LOW
 
-**What it means**: Multiple versions of the same artifact type exist for a project, and the latest version has not been updated in over 3 months. This suggests the artifact was being actively iterated but the iteration has stalled.
+**What it means**: Two or more versions of the same document are in use, and the latest has not been updated in over 3 months. Versions are counted per document, so `ARC-001-ADR-001` and `ARC-001-ADR-002` are two documents, and retired versions don't count. This suggests the artifact was being actively iterated but the iteration has stalled.
 
 **Why it matters**: Version drift can indicate abandoned revisions, teams working from outdated versions, or simply a completed artifact that has accumulated old versions. The risk is low but worth periodic review.
 
@@ -195,7 +197,7 @@ Architecture governance artifacts have a shelf life. Research data goes stale, d
 
 1. Check whether the latest version is still the authoritative document
 2. If the latest version is current and complete: no action needed (the age is acceptable)
-3. If older versions are superseded: consider archiving or deleting them to reduce confusion
+3. If older versions are superseded: mark them `SUPERSEDED` or `ARCHIVED`. Once fewer than two versions are in use, the finding clears
 4. If the latest version is incomplete: either complete it or revert to the last stable version
 
 **Example scenario**: The requirements document exists in v1.0, v1.1, and v2.0. Version 2.0 was created 4 months ago during a major scope change but was never completed. The team is still referencing v1.1 without realising v2.0 exists.
