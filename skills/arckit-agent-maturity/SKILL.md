@@ -3,6 +3,8 @@ name: arckit-agent-maturity
 description: "Assess AI agent program maturity across design, governance, security, integration, and operations"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect create an **AI Agent Program Maturity Model** assessment. This document evaluates the current maturity of the agent program across five key dimensions — Design, Governance, Security, Integration, and Operations — using a 5×5 maturity framework, and produces a prioritised improvement roadmap with benchmarks.
 
 ## User Input
@@ -27,7 +29,7 @@ $ARGUMENTS
   - If missing: Note that enterprise maturity context is limited
 - **PRIN** (Architecture Principles, in 000-global) — Extract: AI/agent principles, governance principles, technology standards
 - **AAOV** (Agent Governance Framework) — Extract: oversight tiers, compliance status, audit program, governance maturity
-- **AASE** (Agent Security Architecture) — Extract: security controls, threat model, security maturity
+- **AASE** (Agent Security Architecture) — Extract: security controls, threat model, security maturity. There is one per scope (agent, toolset or AI coding tool) in `agent-security/`, plus any older one in the project root: read the latest version of each, and skip one whose Status is SUPERSEDED, which a numbered AASE has replaced.
 - **AAIN** (Agent Integration Architecture) — Extract: integration patterns, API maturity, interoperability
 - **RISK** (Risk Register) — Extract: AI-specific risks, governance gaps, operational risks
 
@@ -207,7 +209,7 @@ Before generating the document ID, check if a previous version exists:
 
 **CRITICAL INSTRUCTIONS FOR QUALITY**:
 
-1. **This is a LARGE document** (maturity assessment + roadmap + benchmarks, 400-800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user (you will exceed token limits).
+1. **This is a LARGE document** (maturity assessment + roadmap + benchmarks, 400-800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user: it is in the file, and printing it as well doubles the output.
 
 2. **Follow the template structure** with all 7 sections:
 
@@ -269,7 +271,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 ### 13. Use Write tool to create the maturity model file
 
 - **CRITICAL**: Because maturity models are large documents (400-800+ lines), you MUST use the Write tool to create the file
-- Do NOT output the full content in your response (this will exceed token limits)
+- Do NOT output the full content in your response (it is in the file; printing it as well doubles the output)
 - Use Write tool with the full maturity model content
 - Path: `projects/{PROJECT_ID}-{project-name}/ARC-{PROJECT_ID}-AAMT-v{VERSION}.md`
 

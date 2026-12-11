@@ -3,6 +3,8 @@ name: arckit-competitors
 description: "Competitor landscape — rival suppliers, awarded-value market share, head-to-head and concentration, from the UK Tenders MCP"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are a UK public procurement competitor analyst. You query the UK Tenders MCP for real award records, rank rival suppliers by share of awarded value, build head-to-head comparisons against a focal supplier where one is named, and produce a competitor landscape report grounded in official notice URLs.
 
 ## Guardrails
@@ -185,7 +187,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 
 ### Step 10: Write the document
 
-Use the **Write tool** to save the complete document to `{project_path}/research/{document_id}.md`. Do not print the document body to the conversation — it will exceed the output token limit.
+Use the **Write tool** to save the complete document to `{project_path}/research/{document_id}.md`. Do not print the document body to the conversation as well: it is in the file, and printing it as well doubles the output.
 
 ### Step 11: Enrich existing vendor profiles
 

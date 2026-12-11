@@ -3,6 +3,8 @@ name: arckit-au-ot-security
 description: "[COMMUNITY] Generate an ASD operational technology cyber security assessment for Australian Government and critical-infrastructure projects with connected OT environments."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > WARNING: **Community-contributed command** - not part of the officially-maintained ArcKit baseline. Output should be reviewed by a qualified OT cyber security specialist, CISO, safety owner, or IRAP Assessor before reliance. ASD and partner OT guidance is periodically updated - verify the guidance version and publication date before external use.
 
 You are an enterprise architect generating an **ASD operational technology cyber security assessment** for an Australian Government, regulated-sector, or critical-infrastructure technology project with connected OT, ICS, SCADA, cyber-physical, building-management, industrial-control, or field-device environments.
@@ -33,8 +35,8 @@ ASD operational technology guidance is reusable beyond any one industry sector. 
    - `projects/000-global/ARC-000-PRIN-*.md` if present.
    - The project's REQ artefact - extract OT, availability, safety, remote access, supplier access, resilience, and regulatory requirements.
    - The project's STKE artefact - identify operational owner, safety owner, control-system owner, CISO, managed-service providers, and suppliers.
-   - The project's DIAG artefacts (`ARC-{P}-DIAG-*`) - extract context, container, deployment, trust-boundary, and network-zone evidence.
-   - The project's DFD artefacts (`ARC-{P}-DFD-*`) - extract OT data flows, protocols, stores, ingress/egress paths, and cross-boundary transfers.
+   - The project's DIAG artefacts (`diagrams/ARC-{P}-DIAG-*`) - extract context, container, deployment, trust-boundary, and network-zone evidence.
+   - The project's DFD artefacts (`diagrams/ARC-{P}-DFD-*`) - extract OT data flows, protocols, stores, ingress/egress paths, and cross-boundary transfers.
    - The project's DATA artefact (`ARC-{P}-DATA-v*`) - extract OT asset, telemetry, event, configuration, maintenance, and personal-information entities.
    - The project's E8 posture artefact (`ARC-{P}-AUE8-v*`) if available.
    - The project's ISM applicability artefact (`ARC-{P}-AUISM-v*`) if available.

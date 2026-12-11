@@ -3,6 +3,8 @@ name: arckit-uk-fs-safeguarding
 description: "[COMMUNITY] Generate an EMI / PI safeguarding assessment — method statement (segregation vs insurance vs guarantee), designated safeguarding bank/insurance arrangements, reconciliation cadence + sign-off chain, end-to-end client-funds flow, audit plan aligned to CASS 15 and the FCA monthly safeguarding return."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command — CRITICAL SEVERITY** — not part of the officially-maintained
 > ArcKit baseline. Output is **not** regulatory advice. Safeguarding failures have led to firm
 > collapse and FCA action: in 2019 the FCA restricted **Allied Wallet** and petitioned to wind it

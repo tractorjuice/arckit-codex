@@ -3,6 +3,8 @@ name: arckit-uk-fs-consumer-duty
 description: "[COMMUNITY] Generate an FCA Consumer Duty annual Board Report — customer outcomes evidence pack across the four outcomes (Products & Services, Price & Value, Consumer Understanding, Consumer Support), price & value assessment, target market assessment, fair-value framework."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output is
 > **not** regulatory advice. The Consumer Duty Board Report MUST be reviewed, materially supplemented,
 > and signed off by qualified UK FS regulatory counsel, the firm's Compliance Officer, the firm's MLRO
@@ -155,7 +157,7 @@ Before writing, read `.arckit/references/quality-checklist.md` and verify all **
 Use the **Write tool** to save the completed document to:
 `projects/<NNN>-<slug>/payments-compliance/ARC-<NNN>-FSCD-v1.0.md`
 
-Do **not** echo the full document to the console — the Write tool avoids the 32K output limit.
+Do **not** echo the full document to the console as well: it is in the file.
 
 Inline the completed board-report block from `uk-fs-consumer-duty-board-report-template.md` into
 the `{{INSERT_BOARD_REPORT_BLOCK_HERE}}` placeholder in §9 of the master template.

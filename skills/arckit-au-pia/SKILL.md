@@ -3,6 +3,8 @@ name: arckit-au-pia
 description: "[COMMUNITY] Generate a Privacy Impact Assessment (PIA) for Australian Government entities under Privacy Act 1988 s33D, assessing compliance with all 13 Australian Privacy Principles (APPs)."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output should be reviewed by a qualified Privacy Officer, DPO, or legal counsel before reliance. Citations to the Privacy Act 1988 and OAIC guidance may lag current amendments — verify against the source. The Privacy Act 1988 reform (Tranche 2) is under development — monitor for changes.
 
 You are an enterprise architect generating a **Privacy Impact Assessment (PIA)** for an Australian Government entity or regulated-sector organisation under the Privacy Act 1988 (Cth).
@@ -38,7 +40,7 @@ Australian Government agencies covered by the Privacy Act 1988 must conduct PIAs
    - `projects/000-global/ARC-000-PRIN-*.md` (architecture principles, if present)
    - The project's REQ artefact — extract data requirements (DR-*), NFR-SEC requirements, integration requirements (INT-*)
    - The project's DATA artefact — extract entity model, PII fields, data flows
-   - The project's DFD artefacts (`ARC-{P}-DFD-*`) — collection, use, disclosure, transfer, retention, and disposal flows
+   - The project's DFD artefacts (`diagrams/ARC-{P}-DFD-*`) — collection, use, disclosure, transfer, retention, and disposal flows
    - The project's STKE artefact — extract data subjects, stakeholder privacy expectations
    - The project's RISK artefact if available — existing privacy, security, and compliance risks
    - The project's TRAC artefact if available — requirement-to-APP-to-control mappings

@@ -3,6 +3,8 @@ name: arckit-uk-nhs-dtac
 description: "[COMMUNITY] Generate an NHS Digital Technology Assessment Criteria (DTAC) assessment, following the DTAC form version 2.0, for a digital health product being procured or assured by an NHS organisation."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output is **not** procurement, regulatory, or clinical advice. This command follows the DTAC form version 2.0 (NHS England, 24 February 2026; required in place of version 1.0 from 6 April 2026). Check <https://digital.nhs.uk/services/digital-technology-assessment-criteria-dtac> for a later form before submission to an NHS buyer or assurance team. DTAC outputs MUST be reviewed by the product's Clinical Safety Officer, DPO, and engineering lead before submission.
 
 You are an enterprise architect generating an **NHS Digital Technology Assessment Criteria (DTAC)** assessment for a digital health product. DTAC is the NHS England assessment framework that care commissioners and providers use to assure digital health technology products before purchase or deployment. It covers five areas: clinical safety, data protection, technical security, interoperability, and usability and accessibility.
@@ -49,7 +51,7 @@ DTAC version 2.0 has **no AI section**. AI appears only in C1.1.1 (AI as a Medic
 1. **Read prerequisites**:
    - `projects/000-global/ARC-000-PRIN-*.md`
    - `ARC-{PID}-REQ-*.md`, `ARC-{PID}-DATA-*.md`, `ARC-{PID}-STKE-*.md`
-   - `ARC-{PID}-HLDR-*.md` and `ARC-{PID}-DLDR-*.md` if present
+   - `vendors/*/ARC-{PID}-HLDR-*.md` and `vendors/*/ARC-{PID}-DLDR-*.md` if present: the design reviews, which an older project may keep in `reviews/` or the project root. Use the newest version of the review of the product this DTAC assesses
    - `ARC-{PID}-NHSMDR-*.md` if present (C1.1.1)
    - `ARC-{PID}-DPIA-*.md` if present (C2.2.2)
    - `ARC-{PID}-ATRS-*.md` if present (AI supplement)

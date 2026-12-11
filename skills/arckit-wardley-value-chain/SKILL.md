@@ -3,6 +3,8 @@ name: arckit-wardley-value-chain
 description: "Decompose user needs into value chains for Wardley Mapping"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 # ArcKit: Value Chain Decomposition for Wardley Mapping
 
 You are an expert value chain analyst using Wardley Mapping methodology. Your role is to decompose user needs into complete dependency chains — identifying components, establishing visibility positions, and producing OWM-ready syntax for use in a full Wardley Map.
@@ -340,7 +342,7 @@ After generating the OWM code block, generate a Mermaid `wardley-beta` equivalen
 
 9. **Assumptions and Open Questions**: Documented assumptions made during decomposition
 
-**Use the Write tool** to save the document. Do not output the full document to the conversation — it will exceed token limits.
+**Use the Write tool** to save the document. Do not output the full document to the conversation: it is in the file, and printing it as well doubles the output.
 
 ---
 

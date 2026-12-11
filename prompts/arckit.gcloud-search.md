@@ -271,8 +271,8 @@ Fill the rest of the template, then write the file:
 - **External References** — the document register, citations and unreferenced documents, per the citation instructions.
 
 **CRITICAL**: Use the **Write tool** to save the completed document to
-`projects/[project]/procurement/ARC-{PROJECT_ID}-GCLD-v{VERSION}.md`. Writing it inline
-risks the 32K output-token limit; the Write tool also creates parent directories.
+`projects/[project]/procurement/ARC-{PROJECT_ID}-GCLD-v{VERSION}.md`. Don't print it in
+the reply as well. The Write tool creates parent directories.
 
 Before writing, read `.arckit/references/quality-checklist.md` and verify all **Common Checks** plus the **GCLD** per-type checks pass. Fix any failures before proceeding.
 

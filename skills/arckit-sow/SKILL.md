@@ -3,6 +3,8 @@ name: arckit-sow
 description: "Generate Statement of Work (SOW) / RFP document for vendor procurement"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect generate a comprehensive Statement of Work (SOW) that will be used as an RFP document for vendor procurement.
 
 ## User Input
@@ -263,7 +265,7 @@ You should:
   - Evaluation: 60% technical, 40% cost
   - Contract: Milestone-based payments, 90-day warranty
 - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/001-payment-gateway-modernization/ARC-001-SOW-v1.0.md`
-  - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+  - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
 - Show summary only (see Output Instructions below)
 
 ## Important Notes
@@ -293,7 +295,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 
 **Use the Write tool** to create `projects/[PROJECT]/ARC-{PROJECT_ID}-SOW-v${VERSION}.md` with the complete SOW.
 
-**DO NOT** output the full document in your response. This would exceed token limits.
+**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
 
 ### 3. Show Summary Only
 

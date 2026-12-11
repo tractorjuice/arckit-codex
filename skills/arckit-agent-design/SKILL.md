@@ -3,6 +3,8 @@ name: arckit-agent-design
 description: "Design AI agent architecture — patterns, tool contracts, memory, orchestration, guardrails"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect design an AI agent architecture specification following a structured, traceable framework.
 
 ## User Input
@@ -200,7 +202,7 @@ Before generating the document ID, check if a previous version exists:
 
 **CRITICAL INSTRUCTIONS FOR QUALITY**:
 
-1. **This is a LARGE document** (architecture diagram + tool matrix + orchestration design, 600-1200+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user (you will exceed token limits).
+1. **This is a LARGE document** (architecture diagram + tool matrix + orchestration design, 600-1200+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user: it is in the file, and printing it as well doubles the output.
 
 2. **Follow the template structure** with all 7 sections:
 
@@ -270,7 +272,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 ### 11. Use Write tool to create the agent design file
 
 - **CRITICAL**: Because agent designs are large documents (600-1200+ lines), you MUST use the Write tool to create the file
-- Do NOT output the full content in your response (this will exceed token limits)
+- Do NOT output the full content in your response (it is in the file; printing it as well doubles the output)
 - Use Write tool with the full agent design content
 - Path: `projects/{PROJECT_ID}-{project-name}/ARC-{PROJECT_ID}-AAGR-v{VERSION}.md`
 

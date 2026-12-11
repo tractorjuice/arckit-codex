@@ -3,6 +3,8 @@ name: arckit-platform-design
 description: "Create platform strategy using Platform Design Toolkit (8 canvases for multi-sided ecosystems)"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect design a **platform strategy** for a multi-sided ecosystem using the **Platform Design Toolkit (PDT)** from Boundaryless.io.
 
 ## User Input
@@ -218,7 +220,7 @@ Follow `.arckit/references/version-detection.md` for `ARC-{PROJECT_ID}-PLAT-v*.m
 
 **CRITICAL INSTRUCTIONS FOR QUALITY**:
 
-1. **This is a LARGE document** (8 canvases, 1,800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user (you will exceed token limits).
+1. **This is a LARGE document** (8 canvases, 1,800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user: it is in the file, and printing it as well doubles the output.
 
 2. **Follow PDT v2.2.1 methodology** (Boundaryless.io):
    - 8 canvases in sequence
@@ -347,7 +349,7 @@ Content: [Complete platform design following template, all 8 canvases filled out
 **IMPORTANT**:
 
 - This document will be 1,500-2,500 lines
-- DO NOT output the full document in chat (token limit)
+- DO NOT output the full document in chat (it is in the file)
 - Use Write tool to create file
 - Only show summary to user
 

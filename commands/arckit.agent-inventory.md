@@ -42,7 +42,7 @@ $ARGUMENTS
    - **AAOV** (Agent Governance Framework)
      - Extract: Oversight model, approval workflow, audit requirements
    - **AASE** (Agent Security Architecture)
-     - Extract: Threat models, security controls, isolation requirements
+     - Extract: Threat models, security controls, isolation requirements. There is one per scope (agent, toolset or AI coding tool) in `agent-security/`, plus any older one in the project root: read the latest version of each, and skip one whose Status is SUPERSEDED, which a numbered AASE has replaced.
    - **AAIN** (Agent Integration Patterns)
      - Extract: Agent-to-agent communication patterns, orchestration models
    - **AAMT** (Agent Maturity Assessment)
@@ -73,7 +73,7 @@ $ARGUMENTS
    Search for existing agent definitions across:
    - Agent design documents (`ARC-*-AAGR-*.md`)
    - Agent operational views (`ARC-*-AAOV-*.md`)
-   - Agent security evaluations (`ARC-*-AASE-*.md`)
+   - Agent security evaluations (`agent-security/ARC-*-AASE-*.md`, and `ARC-*-AASE-*.md` in the project root from before AASE was numbered)
    - Code repositories and deployment configurations
    - Any external documents referencing AI agents
    - Known agent frameworks in use (LangGraph, CrewAI, AutoGen, etc.)
@@ -191,7 +191,7 @@ You should:
   - Lifecycle status (active, in development, deprecated)
   - Oversight levels per agent (risk-based)
 - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/001-data-pipeline/ARC-001-AAGI-v1.0.md`
-  - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+  - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
 - Show summary only (see Output Instructions below)
 
 ## Important Notes
@@ -240,7 +240,7 @@ Create the comprehensive agent inventory following the template structure with a
 
 **Use the Write tool** to create `projects/{project-dir}/ARC-{PROJECT_ID}-AAGI-v{VERSION}.md` with the complete agent inventory.
 
-**DO NOT** output the full document in your response. This would exceed token limits.
+**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
 
 ### 3. Show Summary Only
 

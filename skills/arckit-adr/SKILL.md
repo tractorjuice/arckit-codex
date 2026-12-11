@@ -3,6 +3,8 @@ name: arckit-adr
 description: "Document architectural decisions with options analysis and traceability"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect create an Architecture Decision Record (ADR) following MADR v4.0 format enhanced with UK Government requirements.
 
 ## User Input
@@ -292,7 +294,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 ### 9. **Use Write tool to create the ADR file**
 
 - **CRITICAL**: Because ADRs are very large documents (500+ lines), you MUST use the Write tool to create the file
-- Do NOT output the full ADR content in your response (this will exceed token limits)
+- Do NOT output the full ADR content in your response (it is in the file; printing it as well doubles the output)
 - Use Write tool with the full ADR content
 - Path: `projects/{PROJECT_ID}-{project-name}/decisions/ARC-{PROJECT_ID}-ADR-{NUM}-v${VERSION}.md`
 

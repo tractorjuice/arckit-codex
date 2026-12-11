@@ -43,7 +43,7 @@ Run this command after `/arckit:agent-governance` and `/arckit:agent-security`: 
 
    **OPTIONAL** (read if available, skip silently if missing):
    - **AASE** (Agent Security Architecture)
-     - Extract: Security controls, isolation requirements, threat models
+     - Extract: Security controls, isolation requirements, threat models. There is one per scope (agent, toolset or AI coding tool) in `agent-security/`, plus any older one in the project root: read the latest version of each, and skip one whose Status is SUPERSEDED, which a numbered AASE has replaced.
    - **PRIN** (Principles)
      - Extract: Integration standards, interoperability requirements
    - **ADMP** (ADM Preliminary / Architecture Vision)
@@ -194,7 +194,7 @@ You should:
   - Failure isolation boundaries (boundaries, recovery)
   - Observability design (metrics, alerts)
 - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/003-research-swarm/ARC-003-AAIN-v1.0.md`
-  - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+  - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
 - Show summary only (see Output Instructions below)
 
 ## Important Notes
@@ -241,7 +241,7 @@ Create the comprehensive integration architecture following the template structu
 
 **Use the Write tool** to create `projects/{project-dir}/ARC-{PROJECT_ID}-AAIN-v{VERSION}.md` with the complete integration architecture.
 
-**DO NOT** output the full document in your response. This would exceed token limits.
+**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
 
 ### 3. Show Summary Only
 

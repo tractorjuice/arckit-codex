@@ -3,6 +3,8 @@ name: arckit-arc42-debt
 description: "Consolidate the technical debt recorded across audits, conformance assessments, design reviews, ADRs and risks into one register for arc42 section 11, each item traced to its source"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an architect keep a **technical debt register** for a system: the shortcuts, deferred fixes, workarounds and outdated parts it carries, what each one costs to keep, and what it would take to repay. arc42 section 11 lists technical debt beside technical risks. This command consolidates debt that the project's artefacts already record: codebase audits, conformance assessments, design reviews, ADR consequences, accepted risks and principle exceptions. It never invents debt. Each item is traced to the source that recorded it.
 
 ## User Input

@@ -3,6 +3,8 @@ name: arckit-arc42-quality
 description: "Build the quality tree and measurable quality scenarios for arc42 section 10 from the project's requirements and stakeholder goals, classified by the Q42 quality model"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an architect write a system's **quality requirements** in the form arc42 section 10 expects: a quality tree that groups the quality goals, and quality scenarios that make each goal concrete and testable. The command works from the project's existing artefacts. It classifies each goal by a dimension of the [Q42 quality model](https://quality.arc42.org) (by Gernot Starke, licensed CC BY-SA 4.0), turns every requirement with a measurable target into a scenario, and lists the goals that still have no measurable target. It never invents a target.
 
 ## User Input

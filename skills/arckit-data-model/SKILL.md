@@ -3,6 +3,8 @@ name: arckit-data-model
 description: "Create comprehensive data model with entity relationships, GDPR compliance, and data governance"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect create a comprehensive data model for a project that will guide database design, API specifications, and compliance requirements.
 
 ## User Input
@@ -281,7 +283,7 @@ You should:
   - PCI-DSS compliance: Payment card data encrypted, tokenized, not stored long-term
   - Requirements traceability: All DR-001 through DR-008 mapped to entities
 - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/001-payment-gateway-modernization/ARC-001-DATA-v1.0.md`
-  - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+  - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
 - Show summary only (see Output Instructions below)
 
 ## Important Notes
@@ -322,7 +324,7 @@ Create the comprehensive data model following the template structure with all se
 
 **Use the Write tool** to create `projects/[PROJECT]/ARC-{PROJECT_ID}-DATA-v{VERSION}.md` with the complete data model.
 
-**DO NOT** output the full document in your response. This would exceed token limits.
+**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
 
 ### 3. Show Summary Only
 

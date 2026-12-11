@@ -3,6 +3,8 @@ name: arckit-gcloud-clarify
 description: "Analyze G-Cloud service gaps and generate supplier clarification questions"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect validate G-Cloud services and generate clarification questions for suppliers.
 
 ## User Input
@@ -239,8 +241,8 @@ Populate the template read in Step 3b:
 - **Referenced Documents** and **External References** — every requirement artefact and supplier service page the assessment drew on. Follow the citation instructions in `.arckit/references/citation-instructions.md`: inline citation markers next to claims taken from a supplier's page, and each source registered in the External References tables.
 
 **CRITICAL**: Use the **Write tool** to save the completed document to
-`projects/[project]/procurement/ARC-{PROJECT_ID}-GCLC-v{VERSION}.md`. Writing it inline
-risks the 32K output-token limit; the Write tool also creates parent directories.
+`projects/[project]/procurement/ARC-{PROJECT_ID}-GCLC-v{VERSION}.md`. Don't print it in
+the reply as well. The Write tool creates parent directories.
 
 Before writing, read `.arckit/references/quality-checklist.md` and verify all **Common Checks** plus the **GCLC** per-type checks pass. Fix any failures before proceeding.
 
@@ -326,7 +328,7 @@ Important: Do not award contracts to services with CRITICAL gaps until gaps are 
 ## Error Handling
 
 - **No ARC-*-REQ-*.md**: ERROR "Requirements not found - run $arckit-requirements first"
-- **No ARC-*-GCLD-*.md**: ERROR "G-Cloud search results not found - run $arckit-gcloud-search first"
+- **No procurement/ARC-*-GCLD-*.md**: ERROR "G-Cloud search results not found - run $arckit-gcloud-search first"
 - **No services shortlisted**: ERROR "No services to clarify - gcloud-search found no results"
 - **All MUST requirements confirmed**: INFO "All MUST requirements confirmed with evidence - minimal clarification needed. Proceed to $arckit-evaluate"
 

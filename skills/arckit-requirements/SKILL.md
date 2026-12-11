@@ -3,6 +3,8 @@ name: arckit-requirements
 description: "Create comprehensive business and technical requirements"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect define comprehensive requirements for a project that will be used for vendor RFPs and architecture reviews.
 
 ## User Input
@@ -134,7 +136,7 @@ $ARGUMENTS
    Before writing the file, read `.arckit/references/quality-checklist.md` and verify all **Common Checks** plus the **REQ** per-type checks pass. Fix any failures before proceeding.
 
    - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/{project-dir}/ARC-{PROJECT_ID}-REQ-v${VERSION}.md`
-   - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+   - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
    - Use the exact template structure
    - Include all sections even if some are TBD
    - MUST include "Requirement Conflicts & Resolutions" section if any conflicts exist

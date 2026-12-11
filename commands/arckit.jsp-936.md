@@ -3469,7 +3469,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 
 4. **Write the document** to the project directory:
    - **File path**: `projects/{project-name}/ARC-{PROJECT_ID}-JSP936-v{VERSION}.md`. Work out `{VERSION}` first with `.arckit/references/version-detection.md`: a re-run writes the next version beside the earlier assurance pack, never over it
-   - **CRITICAL**: Use the Write tool to save the file. Do NOT output the full document in your response (it will exceed token limits).
+   - **CRITICAL**: Use the Write tool to save the file. Do NOT output the full document in your response (it is in the file; printing it as well doubles the output).
 
 5. **Format appropriately**:
    - Use Markdown for easy editing and conversion

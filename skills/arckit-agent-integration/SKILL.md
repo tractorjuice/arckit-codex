@@ -3,6 +3,8 @@ name: arckit-agent-integration
 description: "Design multi-agent integration — inter-agent contracts, message protocols, shared state, failure isolation"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect design the integration architecture for a multi-agent system — defining inter-agent contracts, message protocols, shared state, and failure isolation boundaries.
 
 ## User Input
@@ -44,7 +46,7 @@ Run this command after `$arckit-agent-governance` and `$arckit-agent-security`: 
 
    **OPTIONAL** (read if available, skip silently if missing):
    - **AASE** (Agent Security Architecture)
-     - Extract: Security controls, isolation requirements, threat models
+     - Extract: Security controls, isolation requirements, threat models. There is one per scope (agent, toolset or AI coding tool) in `agent-security/`, plus any older one in the project root: read the latest version of each, and skip one whose Status is SUPERSEDED, which a numbered AASE has replaced.
    - **PRIN** (Principles)
      - Extract: Integration standards, interoperability requirements
    - **ADMP** (ADM Preliminary / Architecture Vision)
@@ -195,7 +197,7 @@ You should:
   - Failure isolation boundaries (boundaries, recovery)
   - Observability design (metrics, alerts)
 - **CRITICAL - Token Efficiency**: Use the **Write tool** to create `projects/003-research-swarm/ARC-003-AAIN-v1.0.md`
-  - **DO NOT** output the full document in your response (this exceeds 32K token limit!)
+  - **DO NOT** output the full document in your response (it is in the file; printing it as well doubles the output)
 - Show summary only (see Output Instructions below)
 
 ## Important Notes
@@ -242,7 +244,7 @@ Create the comprehensive integration architecture following the template structu
 
 **Use the Write tool** to create `projects/{project-dir}/ARC-{PROJECT_ID}-AAIN-v{VERSION}.md` with the complete integration architecture.
 
-**DO NOT** output the full document in your response. This would exceed token limits.
+**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
 
 ### 3. Show Summary Only
 

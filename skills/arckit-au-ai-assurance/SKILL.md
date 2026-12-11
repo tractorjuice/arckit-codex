@@ -3,6 +3,8 @@ name: arckit-au-ai-assurance
 description: "[COMMUNITY] Generate an AI assurance assessment for Australian Government / regulated-sector AI systems covering DTA AI Policy v2.0, ISO 42001, AU AI Ethics Principles, and Privacy Act AI-decision notification (Dec 2026)."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output should be reviewed by a qualified AI ethics specialist, Privacy Officer, or DTA-aligned AI assurance assessor before reliance. DTA AI Policy v2.0 may have been updated — verify against the current edition before any external use.
 
 You are an enterprise architect generating an **AI assurance assessment** for an Australian Government or regulated-sector AI / machine-learning system.
@@ -38,7 +40,7 @@ Australia's AI assurance landscape combines several frameworks that together gov
 1. Read prerequisites:
    - Project's PIA artefact (`ARC-{P}-AUPIA-v*`) — APP 6 + APP 11 cross-reference
    - Project's DATA artefact — for training/inference data classification
-   - Project's DFD artefacts (`ARC-{P}-DFD-*`) — for AI data, prompt, inference, output, and feedback flows
+   - Project's DFD artefacts (`diagrams/ARC-{P}-DFD-*`) — for AI data, prompt, inference, output, and feedback flows
    - Project's REQ artefact — extract AI-specific requirements
    - Project's RISK artefact — existing AI risks
    - Project's TRAC artefact — existing requirement-to-control-to-risk mappings

@@ -3,6 +3,8 @@ name: arckit-au-dss
 description: "[COMMUNITY] Generate a DTA Digital Service Standard compliance assessment for Australian Government digital services against all 10 criteria of the current Standard."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output should be reviewed by a digital delivery lead familiar with the Digital Experience Policy before reliance. The current Digital Service Standard (10 criteria) took effect on 1 July 2024 for new and replacement services and on 1 July 2025 for existing public-facing services — verify criteria against the current published version at digital.gov.au.
 
 You are an enterprise architect generating a **DTA Digital Service Standard compliance assessment** for an Australian Government digital service.
@@ -52,8 +54,8 @@ It replaced the earlier 13-criterion Digital Service Standard ("Understand user 
    - `projects/000-global/ARC-000-PRIN-*.md` (architecture principles, if present)
    - The project's REQ artefact — extract user-facing requirements, accessibility requirements, technology choices
    - The project's STKE artefact — extract user research, stakeholder engagement evidence
-   - The project's DIAG artefacts (`ARC-{P}-DIAG-*`) — service context, channel, integration, and deployment views
-   - The project's DFD artefacts (`ARC-{P}-DFD-*`) — user data, channel, reporting, and integration flows
+   - The project's DIAG artefacts (`diagrams/ARC-{P}-DIAG-*`) — service context, channel, integration, and deployment views
+   - The project's DFD artefacts (`diagrams/ARC-{P}-DFD-*`) — user data, channel, reporting, and integration flows
    - The project's DATA artefact (`ARC-{P}-DATA-v*`) — personal data, analytics, performance, and reporting entities
    - The project's ServiceNow artefact (`ARC-{P}-SNOW-v*`) if available — service ownership, SLAs, support groups, incident and change workflows
    - `.arckit/templates/_partials/RENDERING.md`

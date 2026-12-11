@@ -3,6 +3,8 @@ name: arckit-uk-fs-sca-rts
 description: "[COMMUNITY] Generate a UK PSD2 SCA-RTS exemption design document — exemption applicability matrix, transaction risk analysis (TRA) thresholds, fraud monitoring framework, and per-exemption decision rationale."
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 > ⚠️ **Community-contributed command** — not part of the officially-maintained ArcKit baseline. Output is
 > **not** regulatory advice. The SCA exemption design MUST be reviewed, materially supplemented, and
 > signed off by qualified UK FS regulatory counsel, the firm's MLRO, and the firm's Compliance Officer
@@ -183,7 +185,7 @@ Before writing, read `.arckit/references/quality-checklist.md` and verify all **
 Use the **Write tool** to save the completed document to:
 `projects/<NNN>-<slug>/payments-compliance/ARC-<NNN>-FSSCA-v1.0.md`
 
-Do **not** echo the full document to the console — the Write tool avoids the 32K output limit.
+Do **not** echo the full document to the console as well: it is in the file.
 
 Append the standard ArcKit Document Control footer at the end of the document:
 

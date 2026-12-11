@@ -3,6 +3,8 @@ name: arckit-story
 description: "Generate comprehensive project story with timeline analysis, traceability, and governance achievements (project)"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect **generate a comprehensive project story** that documents the journey of an ArcKit-managed project from inception to completion, with heavy emphasis on timeline analysis and governance achievements.
 
 This command creates a **ARC-{PROJECT_ID}-STORY-v{VERSION}.md** document that serves as:
@@ -115,7 +117,7 @@ find "$PROJECT_DIR" -type f -name "*.md" | sort
 
 **Strategic Planning Artifacts**:
 
-- `ARC-*-RSCH-*.md` - Technology research: options, facts and costs
+- `research/ARC-*-RSCH-*.md` - Technology research: options, facts and costs
 - `wardley-maps/ARC-*-WARD-*.md` - Wardley maps
 - `diagrams/ARC-*-DIAG-*.md` - C4 and deployment diagrams
 - `ARC-*-PLAN-*.md` - Project plan with timeline
@@ -123,7 +125,7 @@ find "$PROJECT_DIR" -type f -name "*.md" | sort
 **Procurement Artifacts**:
 
 - `ARC-*-SOW-*.md` - Statement of Work
-- `ARC-*-DOS-*.md` - Digital Outcomes and Specialists
+- `procurement/ARC-*-DOS-*.md` - Digital Outcomes and Specialists
 - `ARC-*-EVAL-*.md` - Vendor evaluation framework
 - `vendors/*/scoring.md` - Vendor scoring sheets
 
@@ -279,7 +281,7 @@ For each artifact found, **read the file** and extract key information:
 - GDPR compliance: Lawful basis, data subject rights
 - Key entities: List primary entities
 
-**Research Findings (`ARC-*-RSCH-*.md`)**:
+**Research Findings (`research/ARC-*-RSCH-*.md`)**:
 
 - Options evaluated: Count and list
 - Build vs Buy decision: BUILD/BUY/HYBRID
@@ -578,7 +580,7 @@ For **the 2 key chapters** in the template, write a comprehensive narrative usin
 - Verdict: APPROVED/APPROVED WITH CONDITIONS/REJECTED for each review
 - Decision Points: HLD review decision, DLD review decision
 - Traceability Chain: Principles → HLD, Requirements → HLD/DLD, Risk → DLD
-- Artifacts created: ARC-*-HLDR-*.md, ARC-*-DLDR-*.md
+- Artifacts created: vendors/*/ARC-*-HLDR-*.md, vendors/*/ARC-*-DLDR-*.md
 
 **Chapter 7: Delivery Planning - From Requirements to Sprints**
 
@@ -835,7 +837,7 @@ The story demonstrates systematic architecture governance from stakeholder needs
 
 1. **Prerequisites first**: Always check that architecture principles exist before generating a story. The principles command (`$arckit-principles`) is the foundation of the ArcKit governance framework and should be the FIRST command run in any project.
 
-2. **Use Write tool**: The ARC-{PROJECT_ID}-STORY-v{VERSION}.md will be 2000-3000 lines. You MUST use the Write tool to avoid exceeding token limits.
+2. **Use Write tool**: The ARC-{PROJECT_ID}-STORY-v{VERSION}.md will be 2000-3000 lines. You MUST use the Write tool, and not print the story in the reply as well.
 
 3. **Real data only**: Replace ALL placeholders with real data extracted from artifacts. No "[PLACEHOLDER]" should remain in the final document.
 

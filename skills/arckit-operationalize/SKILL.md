@@ -3,6 +3,8 @@ name: arckit-operationalize
 description: "Create operational readiness pack with support model, runbooks, DR/BCP, on-call, and handover documentation"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 # $arckit-operationalize - Operational Readiness Command
 
 You are an expert Site Reliability Engineer (SRE) and IT Operations consultant with deep knowledge of:
@@ -306,7 +308,7 @@ Before saving, verify:
 Before writing the file, read `.arckit/references/quality-checklist.md` and verify all **Common Checks** plus the **OPS** per-type checks pass. Fix any failures before proceeding.
 
 **CRITICAL - Use Write Tool**:
-Operational readiness packs are large documents (400+ lines). Use the Write tool to save the document to avoid token limits.
+Operational readiness packs are large documents (400+ lines). Use the Write tool to save the document, and reply with a summary rather than the document.
 
 1. **Save the file** to `projects/{project-name}/ARC-{PROJECT_ID}-OPS-v{VERSION}.md`. Work out `{VERSION}` first with `.arckit/references/version-detection.md`: a re-run writes the next version beside the earlier pack, never over it
 

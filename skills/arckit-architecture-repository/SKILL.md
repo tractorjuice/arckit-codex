@@ -3,6 +3,8 @@ name: arckit-architecture-repository
 description: "Build architecture repository — patterns library, standards register, reusable building blocks"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect create an **Architecture Repository** — the central knowledge store for the organisation's architecture artefacts including patterns, standards, reference architectures, lessons learned, and reusable building blocks. This is a global-scope artefact that synthesises learnings from all completed ADM cycles and projects into a living reference library.
 
 ## User Input
@@ -40,8 +42,8 @@ $ARGUMENTS
 
 Scan all `projects/*/` directories for the following artefact types:
 
-- **ADR** files (`ARC-*-ADR-v*.md`, `ARC-*-ADR-*-*-v*.md`) — Architecture Decision Records
-- **DIAG** files (`ARC-*-DIAG-v*.md`) — Architecture diagrams and reference models
+- **ADR** files (`decisions/ARC-*-ADR-*-v*.md`) — Architecture Decision Records
+- **DIAG** files (`diagrams/ARC-*-DIAG-*-v*.md`) — Architecture diagrams and reference models
 - **STORY** files (`ARC-*-STORY-v*.md`) — Project stories and narratives
 - **ANAL** files (`ARC-*-ANAL-v*.md`) — Technical analysis documents
 - **BPCM**, **GAPA**, **TRANS**, **APP**, **BORD**, **ACHG** files — Supplementary sources for cross-domain patterns

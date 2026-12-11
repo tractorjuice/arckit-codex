@@ -26,7 +26,7 @@ $ARGUMENTS
   - If missing: Note that enterprise maturity context is limited
 - **PRIN** (Architecture Principles, in 000-global) — Extract: AI/agent principles, governance principles, technology standards
 - **AAOV** (Agent Governance Framework) — Extract: oversight tiers, compliance status, audit program, governance maturity
-- **AASE** (Agent Security Architecture) — Extract: security controls, threat model, security maturity
+- **AASE** (Agent Security Architecture) — Extract: security controls, threat model, security maturity. There is one per scope (agent, toolset or AI coding tool) in `agent-security/`, plus any older one in the project root: read the latest version of each, and skip one whose Status is SUPERSEDED, which a numbered AASE has replaced.
 - **AAIN** (Agent Integration Architecture) — Extract: integration patterns, API maturity, interoperability
 - **RISK** (Risk Register) — Extract: AI-specific risks, governance gaps, operational risks
 
@@ -206,7 +206,7 @@ Before generating the document ID, check if a previous version exists:
 
 **CRITICAL INSTRUCTIONS FOR QUALITY**:
 
-1. **This is a LARGE document** (maturity assessment + roadmap + benchmarks, 400-800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user (you will exceed token limits).
+1. **This is a LARGE document** (maturity assessment + roadmap + benchmarks, 400-800+ lines). You MUST use the **Write tool** to create the file. DO NOT output the full document to the user: it is in the file, and printing it as well doubles the output.
 
 2. **Follow the template structure** with all 7 sections:
 
@@ -268,7 +268,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 ### 13. Use Write tool to create the maturity model file
 
 - **CRITICAL**: Because maturity models are large documents (400-800+ lines), you MUST use the Write tool to create the file
-- Do NOT output the full content in your response (this will exceed token limits)
+- Do NOT output the full content in your response (it is in the file; printing it as well doubles the output)
 - Use Write tool with the full maturity model content
 - Path: `projects/{PROJECT_ID}-{project-name}/ARC-{PROJECT_ID}-AAMT-v{VERSION}.md`
 

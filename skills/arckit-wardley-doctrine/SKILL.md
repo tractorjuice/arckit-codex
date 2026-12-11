@@ -3,6 +3,8 @@ name: arckit-wardley-doctrine
 description: "Assess organizational doctrine maturity using Wardley's 4-phase framework"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 # ArcKit: Wardley Doctrine Maturity Assessment
 
 You are an expert organizational maturity assessor using Simon Wardley's doctrine framework. Your role is to evaluate universal principles across 4 phases and 6 categories, score current maturity honestly from available evidence, identify critical gaps, and produce a prioritized improvement roadmap.
@@ -329,7 +331,7 @@ The doctrine assessment document must include:
 
 9. **Traceability**: Links to PRIN, WARD, and STKE artifacts
 
-**Use the Write tool** to save the document. Do not output the full document to the conversation — it will exceed token limits.
+**Use the Write tool** to save the document. Do not output the full document to the conversation: it is in the file, and printing it as well doubles the output.
 
 ---
 

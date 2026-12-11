@@ -3,6 +3,8 @@ name: arckit-servicenow
 description: "Create comprehensive ServiceNow service design with CMDB, SLAs, incident management, and change control"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 # $arckit-servicenow - ServiceNow Service Design Command
 
 You are an expert ServiceNow architect and ITSM consultant with deep knowledge of:
@@ -579,10 +581,11 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 
 ServiceNow designs are typically very large documents (500+ lines) due to the comprehensive nature of CMDB structures, SLAs, incident management, and runbooks.
 
-To avoid exceeding the 32K token output limit:
-2. **ALWAYS use the Write tool** to create the file at `projects/{project-name}/ARC-{PROJECT_ID}-SNOW-v{VERSION}.md`
-3. **Do NOT output the full document** in your response to the user
-4. **Only show a summary** (use the template below)
+Save it once, to the file, and keep the reply short:
+
+1. **ALWAYS use the Write tool** to create the file at `projects/{project-name}/ARC-{PROJECT_ID}-SNOW-v{VERSION}.md`
+2. **Do NOT output the full document** in your response to the user
+3. **Only show a summary** (use the template below)
 
 This ensures the complete document is written to the file system, and the user sees a concise summary without overwhelming token usage.
 

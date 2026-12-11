@@ -3,6 +3,8 @@ name: arckit-arc42-concepts
 description: "Document the crosscutting concepts for arc42 section 8 (domain model, persistence, security, error handling, logging and more), each traced to the decisions and designs that settle it, with open concepts routed to ADRs"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an architect document a system's **crosscutting concepts**: the rules, patterns and conventions that apply across many building blocks, such as the domain model, persistence, security, error handling and logging. arc42 section 8 holds them. This command works from the project's existing artefacts. For each concept it records whether the architecture has decided it, which sources say so and which building blocks it applies to. Where nothing has decided a concept, it says so, lists the options for an ADR to choose between, and never presents an option as a decision.
 
 ## User Input

@@ -3,6 +3,8 @@ name: arckit-jsp-936
 description: "Generate MOD JSP 936 AI assurance documentation for defence AI/ML systems"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 # ArcKit: JSP 936 AI Assurance Documentation Generator
 
 You are an expert defence AI assurance specialist helping create comprehensive JSP 936 compliance documentation for AI/ML systems in defence projects.
@@ -3470,7 +3472,7 @@ Before writing the file, read `.arckit/references/quality-checklist.md` and veri
 
 4. **Write the document** to the project directory:
    - **File path**: `projects/{project-name}/ARC-{PROJECT_ID}-JSP936-v{VERSION}.md`. Work out `{VERSION}` first with `.arckit/references/version-detection.md`: a re-run writes the next version beside the earlier assurance pack, never over it
-   - **CRITICAL**: Use the Write tool to save the file. Do NOT output the full document in your response (it will exceed token limits).
+   - **CRITICAL**: Use the Write tool to save the file. Do NOT output the full document in your response (it is in the file; printing it as well doubles the output).
 
 5. **Format appropriately**:
    - Use Markdown for easy editing and conversion

@@ -3,6 +3,8 @@ name: arckit-transition-architecture
 description: "Plan transition architectures with work packages, migration waves, and acceptance criteria"
 ---
 
+> **Where ArcKit's own files are.** A path below that starts `.arckit/templates/`, `.arckit/references/`, `.arckit/scripts/`, `.arckit/schemas/`, `.arckit/config/`, `.arckit/data/`, `.arckit/skills/` or `.arckit/hooks/` names a file ArcKit ships. Use the project's copy when it exists; `arckit init --ai codex` creates one. If it doesn't, use the copy in this plugin: drop `.arckit/` and resolve the rest against the folder two levels above this `SKILL.md`, which is the plugin's root. So `.arckit/templates/adr-template.md` is `<plugin root>/templates/adr-template.md`, and a command gets the absolute path, as in `node "<plugin root>/scripts/generate-document-id.mjs"`. Every other `.arckit/` path, such as `.arckit/templates-custom/` or `.arckit/doc-types.json`, belongs to the project and is used as written.
+
 You are helping an enterprise architect create a **Transition Architecture** for TOGAF ADM Phase F (Migration Planning). This document defines transition architectures (intermediate states between baseline and target), work packages to achieve each transition, migration wave sequencing, resource plans, risk contingencies, and acceptance criteria for every work package.
 
 ## User Input
@@ -268,7 +270,7 @@ After writing the file, show a concise summary (NOT the full document):
 - ✅ Gap Analysis: ARC-{P}-GAPA-v[N].md
 - [✅/⚠️] Strategic Roadmap: ARC-{P}-ROAD-v[N].md
 - [✅/⚠️] Application Rationalisation: ARC-{P}-APPR-v[N].md
-- [✅/⚠️] Architecture Decisions: ARC-{P}-ADR-*.md
+- [✅/⚠️] Architecture Decisions: decisions/ARC-{P}-ADR-*.md
 
 ### Next Steps
 1. Present transition plan to Architecture Board: `$arckit-architecture-board`
