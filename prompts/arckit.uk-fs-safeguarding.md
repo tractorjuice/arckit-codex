@@ -74,7 +74,8 @@ markers are applied consistently with peer ArcKit commands:
 
 - `.arckit/templates/_partials/RENDERING.md` — Document Control header rendering
   rules and Classification field substitution guidance (resolves the `<!-- DOC-CONTROL-HEADER -->`
-  marker and the `{{CLASSIFICATION}}` placeholder from `user_config.default_classification`).
+  marker and the `{{CLASSIFICATION}}` placeholder from
+  `default_classification` in the Resolved ArcKit options, else `user_config.default_classification`).
 - `.arckit/references/citation-instructions.md` — inline citation marker format and
   External References block requirements.
 

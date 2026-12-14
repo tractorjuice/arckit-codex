@@ -67,7 +67,7 @@ Read `.arckit/references/interview-pattern.md` and prefill from the arguments, p
 - **First**, check if `.arckit/templates-custom/arc42-quality-template.md` exists in the project root
 - **If found**: Read the user's customised template (user override takes precedence)
 - **If not found**: Read `.arckit/templates/arc42-quality-template.md` (default)
-- **Then**, read `.arckit/templates/_partials/RENDERING.md` and resolve the template's `<!-- DOC-CONTROL-HEADER -->` marker to the Document Control partial it selects, applying the `${organisation_name}` and `${default_classification}` substitutions. Remove the marker and its comment from the output — a rendered artefact must never contain either.
+- **Then**, read `.arckit/templates/_partials/RENDERING.md` and resolve the template's `<!-- DOC-CONTROL-HEADER -->` marker to the Document Control partial it selects, applying `organisation_name` and `default_classification` from the Resolved ArcKit options, else `${organisation_name}` and `${default_classification}`. Remove the marker and its comment from the output — a rendered artefact must never contain either.
 - Start the output at the template's first heading (`# Quality Scenarios: ...`). Do not copy the template's YAML frontmatter or its `SPDX-License-Identifier` comment into the output; they label the template file, which is CC BY-SA 4.0, not the project's quality document. Keep the template's written Q42 attribution in the "About this document" line, including when using a customised template.
 
 > **Tip**: Users can customise templates with `$arckit-customize arc42-quality`
@@ -187,7 +187,7 @@ After writing the file, show a concise summary (NOT the full document):
 
 - `[PROJECT_NAME]` -> Full project name from project metadata or user input
 - `[OWNER_NAME_AND_ROLE]` -> Document owner from arguments or project metadata; otherwise `[PENDING]` (default; not asked)
-- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; `${default_classification}` applies only where that regime falls through to user config.
+- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; Where that regime falls through to user config, `default_classification` from the Resolved ArcKit options applies; use `${default_classification}` only when they list none.
 
 *Pending fields* (leave as [PENDING] until manually updated):
 

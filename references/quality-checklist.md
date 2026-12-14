@@ -1988,3 +1988,78 @@ All artifacts must pass these 10 checks:
 - Sections 1 to 8 kept to about 2,000 words, linking to the project's documents for detail
 - The guardrails table takes Met? from the project's assessments, with "Not evidenced" where they did not evidence a guardrail, never a guess
 - No outcome, condition or register entry filled in; the summary says how and when to send it
+
+### MOJTDA -- MoJ TDA Submission
+
+- Scope note says the document drafts content for the MoJ's own TDA Submission Template, which ArcKit cannot see, that it is not a TDA outcome, and that it is AI-assisted output needing review and approval
+- All seventeen items (MOJ-ARCH-01 to MOJ-ARCH-07, MOJ-DATA-01 to MOJ-DATA-04, MOJ-SEC-01 to MOJ-SEC-06, or the live set if the guidance has changed) drafted in the guidance's order, with headings quoted exactly and the ArcKit numbering said once to be ArcKit's
+- Each item's "For the submission" points answer it from the project's documents rather than restating the guidance; where the documents give nothing, the open question is marked `[PENDING: ...]`
+- Each item has a status from the allowed set with cited evidence; an unanswered characteristic (AI, public-facing, personal data) counts as present
+- No person is named for the Justice Digital Security Operations Centre; the contact is `[PENDING: ...]`
+- Where AI is used or not ruled out, the Solution Surgery and the TDA's sign-off before launch are stated; no outcome, condition, sign-off, meeting date or spend control decision is filled in unless the user or a document gives it
+
+### MOJAIGOV -- MoJ Engineering AI Governance Assessment
+
+- Scope note says the assessment is not an MoJ decision, that it was checked against the framework's public text only, and that it is AI-assisted output needing review and approval
+- All twenty-seven items (MOJ-AI-01 to MOJ-AI-27, or the live set if the framework has changed) assessed in the framework's order, each quoting the framework's requirement with its must or should
+- The tools register lists every AI tool found or named, including the tool running ArcKit, against the framework's approved list with its date; Claude Code and any other tool not on the list is recorded as not on it, never softened, and no tool is recorded as approved unless the user or a document says so
+- MOJ-AI-05 is Not met where the documents or the code show personal data or sensitive security data reaching the subject and no document records the TDA's approval, and Not evidenced where personal data is only assumed; the TDA's sign-off is never recorded as given unless a document records it
+- The five kinds of test under MOJ-AI-23 each have a status; the risk level is `[PENDING: ...]` with the risk and compliance officer
+- People are named by role; no secret value from a repository appears anywhere
+
+### MOJHOST -- MoJ Hosting Decision
+
+- The recommendation starts from the standard's default, the Cloud Platform, and moves off it only on cited evidence; a characteristic nobody confirmed is "Not known" and listed as a question for the hosting team, never used to move the service
+- The decision path settles a confirmed need for PSN or EC2, a legacy service or a static site before the guideline's decision tree, then follows the tree and the standard in order, each answer cited; a containerised service that needs PSN is not sent to the Cloud Platform
+- Where the service is or may be legacy, both pages' words on legacy services are quoted with their review dates and the difference is left to the hosting team
+- AWS is the cloud provider unless the documents show a need for Azure; a platform the standard does not name is recorded as needing the hosting team's advice
+- Central payment, the HMCTS exclusion and possible cross-charging above £30,000 a year are stated as they apply
+- The hosting team is reached through its shared mailbox; no individual is named
+
+### MOJENG -- MoJ Engineering Standards Assessment
+
+- Every item in the reference's index, `MOJ-SWE-01` to `MOJ-A11Y-04` (57 in the snapshot), has a row with its title as the index gives it, a status and a cited file path, Document ID or the user's words; the status counts add up to the rows
+- A file the standards expect at the root (a licence, `CODEOWNERS`, `.github/dependabot.yml`) that is absent from a complete clone is Not met; one that may sit in another repository is Not evidenced, with where to confirm; a `CODEOWNERS.md` alone is at best Partly met
+- Every `uses:` reference not ending in a full 40-character commit SHA is in the unpinned actions table with its file and line; none is left out and none that is pinned is listed
+- Each manifest in the repository has a row in the Dependabot ecosystems table, by ecosystem and directory, against the entries in `.github/dependabot.yml`
+- Settings only GitHub shows (Dependabot security updates, branch protection, required reviews, code and secret scanning) are Not evidenced, never Met or Not met
+- Where the MoJ's pages disagree (branching, CODEOWNERS, Dependabot cooldown and reviewers), both are quoted with their review dates, the question is recorded, and no item is Not met for following either page
+- No secret is quoted, even partly: a credential found is given by path and kind and leads the actions; nothing was run from the repository, and the document never says the repository passes or complies
+
+### MOJAPI -- MoJ API Standards Assessment
+
+- Every item, MOJ-API-01 to MOJ-API-05, MOJ-INT-01 to MOJ-INT-06 and MOJ-SWE-06, has a row quoting its heading exactly as the reference gives it, its page's "must" or "should", a status from the six in the rules file, and cited evidence (a specification path and operation, a code path and line, or a Document ID and section)
+- A key, token or password passed as a query parameter, in the specification or the code, makes MOJ-API-05 Not met; it is cited by file and line or operation and by kind, and no credential value appears anywhere in the document
+- The error format the API uses is named, either the portal's JSON body or RFC 9457 counts as consistent, neither is marked a gap against the other page, and the difference is listed as a question for the guidance owners
+- Where the code and the specification disagree, the code decides and correcting the specification is part of the action
+- A characteristic nobody answered (public clients, events, large lists, sensitive service-to-service data) counts as present, makes its item Not evidenced rather than Not met, and is listed for confirmation
+- The NCSC's "Securing HTTP-based APIs" is linked, never quoted; the re-use table names only MoJ products whose catalogue description matches; registration in the service registry and any TDA outcome stay `[PENDING: ...]`
+
+### MOJOSS -- MoJ Open Source Product Assessment
+
+- Scope note says the assessment is not a pass or an approval, not an MoJ document, checked against the public guidance only, and AI-assisted output needing review and approval
+- Every fact about the product (figures, names, URLs, the licence) cites a source fetched in the run, with the date fetched, as a `WEB-N` citation; nothing comes from memory, and a project document or vendor brochure is treated as a claim, not evidence
+- All five criteria (MOJ-OSS-01 to MOJ-OSS-05) and MOJ-LIC-03 have a status with its headings quoted exactly; with no network every one is Not evidenced and "Evidence to gather" names the kind of source to check, never an unfetched URL or name
+- The product's use is stated with its source; an unanswered use is taken as a critical security function and recorded as an assumption, and never makes criterion 2 Not met on its own
+- The licence's SPDX identifier and whether it is OSI-approved are recorded; a licence that is not OSI-approved or restricts use is `[PENDING: ...]` with the team's commercial and legal advisers
+- At least two independent support suppliers are named and linked for Met, or the number found and what was searched is stated; suppliers are named as organisations, never people
+- Each criterion not Met has its risk in the standard's own words, and whether it is acceptable is `[PENDING: the team's technical architect, and the TDA where the product is in a proposal]`; no risk is recorded as accepted
+
+### MOJRUN -- MoJ Service Runbook
+
+- The runbook block holds all sixteen fields of the MoJ's standard, in the page's order and under its field names: seven mandatory, nine optional, none renamed or dropped
+- The Last review date is `[PENDING: the date a team member checks it]`; a draft by an AI tool is never recorded as the check
+- Neither contact is an individual's email address or phone number; an individual's contact a source gave is left out, and the contacts check names only the document and section it came from, never the contact or the person
+- No URL, incident response hours or contact appears that no document, repository file or user answer gives; each field's source is in the check table
+- The Description is under 50 words and its count is recorded; every acronym is in the acronyms table, kept or spelled out
+- The runbook holds no secret, credential, internal hostname or IP range, material from a document classified OFFICIAL-SENSITIVE or above, or personal data; anything left out for that reason is named in the publishing check
+- A platform's runbook is linked only where a document or the user gives the link; a user guide is not given as the runbook
+
+### MOJOPS -- MoJ Out-of-Hours Support Assessment
+
+- The need for out-of-hours support weighs the four kinds of issue the standard names against the service's robustness and when it is used; the decision is recorded only from a document, otherwise `[PENDING: the service owner decides]`, and an unanswered factor is "Not known" and listed as a question, never a reason either way
+- The ability result is Yes only where one route (enough staff and the ability to pay them, or a third party the team can train) is shown in place; a result of No quotes the standard's advice to escalate the risk and makes `/arckit:risk` the first action
+- Each person's share of on-call time is worked out and shown (people on call at once ÷ people on the rota); 50% or more is `MOJ-OOH-01` Not met, and the "ideally" parts (30%, eight people, three months ahead) are reported as recommendations, never as a lower status
+- Every `MOJ-OOH-01` to `MOJ-OOH-10` row quotes the criterion exactly as `moj-operations.md` indexes it, with a cited status; `MOJ-OOH-06` (pay) is at best Partly met without confirmation
+- Any route that reports incidents to an individual directly, above all a personal phone number, is Not met, and no phone number, personal email address or name given as a contact appears in the document
+- Where a code freeze is planned, all six `MOJ-FRZ` conditions are tested and an unsettled one is Not evidenced, never Met; where any is not Met, the standard's "will likely introduce more risk" warning is quoted; where none is planned, Part 2 is Not applicable with that reason

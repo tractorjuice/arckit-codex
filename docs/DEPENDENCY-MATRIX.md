@@ -21,7 +21,7 @@ This matrix shows which commands depend on outputs from other commands.
 
 Rows and columns cover the 63 core commands that read, or are read by, another command; the last two rows are the vendor designs ArcKit reviews but does not write. Levels come from the MANDATORY, RECOMMENDED and OPTIONAL inputs each command file lists. Where a command only says it reads something "if available", it is shown as O.
 
-| PRODUCES → | plan | principles | stakeholders | risk | sobc | requirements | platform-design | roadmap | strategy | framework | glossary | data-model | archify | dpia | research | azure-research | aws-research | gcp-research | datascout | grants | gov-reuse | gov-code-search | gov-landscape | dfd | wardley.value-chain | wardley | wardley.doctrine | wardley.gameplay | wardley.climate | diagram | adr | data-mesh-contract | sow | dos | gcloud-search | gcloud-clarify | evaluate | score | tenders | competitors | hld-review | dld-review | backlog | trello | servicenow | devops | mlops | finops | operationalize | traceability | analyze | principles-compliance | conformance | maturity-model | service-assessment | tcop | ai-playbook | atrs | secure | mod-secure | jsp-936 | story | presentation |
+| PRODUCES → | plan | principles | stakeholders | risk | sobc | requirements | platform-design | roadmap | strategy | framework | glossary | data-model | archify | dpia | research | azure-research | aws-research | gcp-research | datascout | grants | gov-reuse | gov-code-search | gov-landscape | dfd | wardley-value-chain | wardley | wardley-doctrine | wardley-gameplay | wardley-climate | diagram | adr | data-mesh-contract | sow | dos | gcloud-search | gcloud-clarify | evaluate | score | tenders | competitors | hld-review | dld-review | backlog | trello | servicenow | devops | mlops | finops | operationalize | traceability | analyze | principles-compliance | conformance | maturity-model | service-assessment | tcop | ai-playbook | atrs | secure | mod-secure | jsp-936 | story | presentation |
 |------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
 | **plan** | - |  |  |  | O | O |  |  |  |  |  |  | O |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | R |  |  |  |  |  |  | R | R |
 | **principles** | R | - | R | R | R | R | M | M | M | M | O | R | O | R | R | R | R | R | M | R | R | O | O | O | O | M | M | O | O | R | M | M | M | M | R | R | M |  | O | O | M | M | R |  | R | M | R | R | R |  | R | M | M | R | M | M | M | M | M | M | M | M | M |
@@ -47,11 +47,11 @@ Rows and columns cover the 63 core commands that read, or are read by, another c
 | **gov-code-search** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **gov-landscape** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **dfd** |  |  |  |  |  |  |  |  |  |  |  |  | O |  |  |  |  |  |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **wardley.value-chain** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - | R |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **wardley-value-chain** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - | R |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **wardley** |  |  |  |  |  |  | R | R | R |  |  |  | O |  |  |  |  |  |  |  |  |  |  |  |  | - | R | M | M | O | O |  |  |  |  |  |  |  |  |  |  |  |  |  | O |  |  |  |  |  |  |  |  |  | O |  |  |  |  |  |  | R | R |
-| **wardley.doctrine** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O | - | R | O |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **wardley.gameplay** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **wardley.climate** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O |  | R | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **wardley-doctrine** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O | - | R | O |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **wardley-gameplay** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **wardley-climate** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | O |  | R | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **diagram** |  |  |  |  |  |  |  |  |  |  |  |  | O |  |  |  |  |  |  |  |  |  |  | O |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  | R |  |  |  | M | R |  | R | M |  |  |  |  |  | R | R |  |  | R | O | O | R | R |
 | **adr** |  |  |  |  |  |  |  |  |  |  | O |  | O |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | R |  |  | M |  |  |  |  |  |  |  |  |  | O |
 | **data-mesh-contract** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -167,18 +167,18 @@ Most commands in this tier require or strongly recommend ARC-*-REQ-*.md:
 - **dfd** → Depends on: principles (O), requirements (O), data-model (O), diagram (O)
   - Note: Can generate DFDs from user description alone; richer output when requirements and data-model exist
   - Multi-instance document type (ARC-*-DFD-{NUM}-v*.md)
-- **wardley.value-chain** → Depends on: requirements (M), stakeholders (R), principles (O)
+- **wardley-value-chain** → Depends on: requirements (M), stakeholders (R), principles (O)
   - Note: Decomposes user needs into value chains for Wardley Mapping; produces WVCH artifacts
   - Multi-instance document type (ARC-*-WVCH-{NUM}-v*.md), stored in wardley-maps/ subdirectory
-- **wardley** → Depends on: principles (M), requirements (M), stakeholders (R), research (R), azure-research (R), aws-research (R), wardley.value-chain (R), data-model (O), wardley.doctrine (O), wardley.gameplay (O), wardley.climate (O), tcop (O), ai-playbook (O)
+- **wardley** → Depends on: principles (M), requirements (M), stakeholders (R), research (R), azure-research (R), aws-research (R), wardley-value-chain (R), data-model (O), wardley-doctrine (O), wardley-gameplay (O), wardley-climate (O), tcop (O), ai-playbook (O)
   - Note: Warns if principles or requirements are missing; research, the value chain and the other Wardley documents enrich the map
-- **wardley.doctrine** → Depends on: principles (M), stakeholders (R), wardley (R), requirements (O)
+- **wardley-doctrine** → Depends on: principles (M), stakeholders (R), wardley (R), requirements (O)
   - Note: Assesses organizational doctrine maturity across 4 phases and 40+ principles; produces WDOC artifact
   - Single instance per project (ARC-*-WDOC-v*.md), stored in wardley-maps/ subdirectory
-- **wardley.gameplay** → Depends on: wardley (M), wardley.doctrine (R), wardley.climate (R), principles (O), research (O), azure-research (O), aws-research (O)
+- **wardley-gameplay** → Depends on: wardley (M), wardley-doctrine (R), wardley-climate (R), principles (O), research (O), azure-research (O), aws-research (O)
   - Note: Analyzes strategic plays from 60+ gameplay patterns; produces WGAM artifacts
   - Multi-instance document type (ARC-*-WGAM-{NUM}-v*.md), stored in wardley-maps/ subdirectory
-- **wardley.climate** → Depends on: wardley (M), requirements (R), research (R), azure-research (R), aws-research (R), principles (O), stakeholders (O), wardley.doctrine (O)
+- **wardley-climate** → Depends on: wardley (M), requirements (R), research (R), azure-research (R), aws-research (R), principles (O), stakeholders (O), wardley-doctrine (O)
   - Note: Assesses 32 climatic patterns affecting mapped components; produces WCLM artifacts
   - Multi-instance document type (ARC-*-WCLM-{NUM}-v*.md), stored in wardley-maps/ subdirectory
 - **diagram** → Depends on: principles (R), requirements (R), wardley (O), tcop (O), ai-playbook (O), atrs (O), vendor HLD (O), vendor DLD (O)
@@ -478,6 +478,22 @@ No command needs another document: each reads the documents it lists if they exi
 | `/arckit-uk-defra:uk-defra-exception` | — | adr, uk-defra-guardrails | dpia, finops, plan, requirements, research, risk, secure, sobc, stakeholders, uk-defra-ai-guardrails |
 | `/arckit-uk-defra:uk-defra-tda` | — | diagram, requirements, uk-defra-guardrails | adr, dld-review, dpia, hld-review, plan, research, risk, secure, sobc, stakeholders, uk-defra-ai-agents, uk-defra-ai-guardrails, uk-defra-ai-triage, uk-defra-exception, wardley |
 
+### ArcKit UK Ministry of Justice Overlay (`arckit-uk-moj`)
+
+No command needs another document: each reads the documents it lists if they exist and records a missing one as a gap. `uk-moj-tda` reuses the hosting decision for its Cloud First item and the AI governance assessment for AI-enabled work, so the hosting decision is recommended; it also reads the engineering, API and open source product assessments where they exist. `uk-moj-runbook` takes its incident hours and out-of-hours response from the out-of-hours assessment and links the operational readiness pack, so both are recommended.
+
+| Command | Needs (M) | Recommended (R) | Optional (O) |
+|---------|-----------|-----------------|--------------|
+| `/arckit-uk-moj:uk-moj-principles` | — | — | principles |
+| `/arckit-uk-moj:uk-moj-hosting` | — | requirements | adr, aws-research, azure-research, devops, diagram, dld-review, finops, hld-review, sobc, stakeholders |
+| `/arckit-uk-moj:uk-moj-ai-governance` | — | dpia, requirements, stakeholders | adr, ai-playbook, atrs, data-model, diagram, dld-review, hld-review, mlops, operationalize, risk, secure, sobc, uk-moj-tda |
+| `/arckit-uk-moj:uk-moj-oss-product` | — | — | adr, diagram, dld-review, hld-review, requirements, research, secure, stakeholders, uk-moj-tda |
+| `/arckit-uk-moj:uk-moj-engineering` | — | requirements | adr, devops, dld-review, hld-review, secure, stakeholders, uk-moj-hosting, uk-moj-tda |
+| `/arckit-uk-moj:uk-moj-api` | — | requirements | adr, data-model, diagram, dld-review, dos, hld-review, secure, sow, stakeholders, uk-moj-engineering, uk-moj-hosting, uk-moj-tda |
+| `/arckit-uk-moj:uk-moj-tda` | — | requirements, secure, uk-moj-hosting | adr, data-model, diagram, dld-review, dpia, gov-reuse, hld-review, principles, research, risk, sobc, stakeholders, tcop, uk-moj-ai-governance, uk-moj-api, uk-moj-engineering, uk-moj-oss-product, wardley |
+| `/arckit-uk-moj:uk-moj-operations` | — | requirements | adr, devops, diagram, dld-review, finops, hld-review, operationalize, plan, risk, sobc, stakeholders, uk-moj-runbook |
+| `/arckit-uk-moj:uk-moj-runbook` | — | operationalize, requirements, uk-moj-operations | devops, diagram, risk, servicenow, stakeholders, uk-moj-hosting |
+
 ### ArcKit UK Legacy IT Assessment Overlay (`arckit-uk-legacy`)
 
 | Command | Needs (M) | Recommended (R) | Optional (O) |
@@ -652,15 +668,15 @@ principles-compliance → conformance → analyze → service-assessment → sto
 
 **ARC-000-PRIN-v*.md** (from principles) - read by 59 commands:
 
-- plan (R), stakeholders (R), risk (R), sobc (R), requirements (R), platform-design (M), roadmap (M), strategy (M), framework (M), glossary (O), data-model (R), archify (O), dpia (R), research (R), azure-research (R), aws-research (R), gcp-research (R), datascout (M), grants (R), gov-reuse (R), gov-code-search (O), gov-landscape (O), dfd (O), wardley.value-chain (O), wardley (M), wardley.doctrine (M), wardley.gameplay (O), wardley.climate (O), diagram (R), adr (M), data-mesh-contract (M), sow (M), dos (M), gcloud-search (R), gcloud-clarify (R), evaluate (M), tenders (O), competitors (O), hld-review (M), dld-review (M), backlog (R), servicenow (R), devops (M), mlops (R), finops (R), operationalize (R), analyze (R), principles-compliance (M), conformance (M), maturity-model (R), service-assessment (M), tcop (M), ai-playbook (M), atrs (M), secure (M), mod-secure (M), jsp-936 (M), story (M), presentation (M)
+- plan (R), stakeholders (R), risk (R), sobc (R), requirements (R), platform-design (M), roadmap (M), strategy (M), framework (M), glossary (O), data-model (R), archify (O), dpia (R), research (R), azure-research (R), aws-research (R), gcp-research (R), datascout (M), grants (R), gov-reuse (R), gov-code-search (O), gov-landscape (O), dfd (O), wardley-value-chain (O), wardley (M), wardley-doctrine (M), wardley-gameplay (O), wardley-climate (O), diagram (R), adr (M), data-mesh-contract (M), sow (M), dos (M), gcloud-search (R), gcloud-clarify (R), evaluate (M), tenders (O), competitors (O), hld-review (M), dld-review (M), backlog (R), servicenow (R), devops (M), mlops (R), finops (R), operationalize (R), analyze (R), principles-compliance (M), conformance (M), maturity-model (R), service-assessment (M), tcop (M), ai-playbook (M), atrs (M), secure (M), mod-secure (M), jsp-936 (M), story (M), presentation (M)
 
 **ARC-*-REQ-*.md** (from requirements) - read by 57 commands:
 
-- plan (R), stakeholders (R), risk (R), sobc (O), platform-design (M), roadmap (M), framework (M), glossary (R), data-model (M), archify (O), dpia (R), research (M), azure-research (M), aws-research (M), gcp-research (M), datascout (M), grants (M), gov-reuse (M), gov-code-search (O), gov-landscape (O), dfd (O), wardley.value-chain (M), wardley (M), wardley.doctrine (O), wardley.climate (R), diagram (R), adr (M), data-mesh-contract (R), sow (M), dos (M), gcloud-search (M), gcloud-clarify (M), evaluate (M), tenders (O), competitors (O), hld-review (M), dld-review (M), backlog (M), servicenow (M), devops (M), mlops (M), finops (M), operationalize (M), traceability (M), analyze (M), principles-compliance (R), conformance (R), maturity-model (O), service-assessment (M), tcop (M), ai-playbook (M), atrs (M), secure (M), mod-secure (M), jsp-936 (M), story (R), presentation (R)
+- plan (R), stakeholders (R), risk (R), sobc (O), platform-design (M), roadmap (M), framework (M), glossary (R), data-model (M), archify (O), dpia (R), research (M), azure-research (M), aws-research (M), gcp-research (M), datascout (M), grants (M), gov-reuse (M), gov-code-search (O), gov-landscape (O), dfd (O), wardley-value-chain (M), wardley (M), wardley-doctrine (O), wardley-climate (R), diagram (R), adr (M), data-mesh-contract (R), sow (M), dos (M), gcloud-search (M), gcloud-clarify (M), evaluate (M), tenders (O), competitors (O), hld-review (M), dld-review (M), backlog (M), servicenow (M), devops (M), mlops (M), finops (M), operationalize (M), traceability (M), analyze (M), principles-compliance (R), conformance (R), maturity-model (O), service-assessment (M), tcop (M), ai-playbook (M), atrs (M), secure (M), mod-secure (M), jsp-936 (M), story (R), presentation (R)
 
 **ARC-*-STKE-*.md** (from stakeholders) - read by 38 commands:
 
-- plan (R), risk (M), sobc (M), requirements (M), platform-design (R), roadmap (R), strategy (M), framework (R), glossary (O), data-model (R), dpia (R), research (R), azure-research (R), aws-research (R), gcp-research (R), datascout (R), grants (R), gov-reuse (R), wardley.value-chain (R), wardley (R), wardley.doctrine (R), wardley.climate (O), adr (O), data-mesh-contract (R), sow (R), dos (R), evaluate (O), backlog (R), finops (O), operationalize (O), analyze (R), principles-compliance (O), maturity-model (O), service-assessment (R), tcop (R), ai-playbook (O), story (R), presentation (R)
+- plan (R), risk (M), sobc (M), requirements (M), platform-design (R), roadmap (R), strategy (M), framework (R), glossary (O), data-model (R), dpia (R), research (R), azure-research (R), aws-research (R), gcp-research (R), datascout (R), grants (R), gov-reuse (R), wardley-value-chain (R), wardley (R), wardley-doctrine (R), wardley-climate (O), adr (O), data-mesh-contract (R), sow (R), dos (R), evaluate (O), backlog (R), finops (O), operationalize (O), analyze (R), principles-compliance (O), maturity-model (O), service-assessment (R), tcop (R), ai-playbook (O), story (R), presentation (R)
 
 **ARC-*-RISK-*.md** (from risk) - read by 28 commands:
 
@@ -676,7 +692,7 @@ principles-compliance → conformance → analyze → service-assessment → sto
 
 **ARC-*-RSCH-*.md** (from research) - read by 19 commands:
 
-- framework (R), glossary (O), data-model (O), datascout (O), wardley (R), wardley.gameplay (O), wardley.climate (R), adr (O), sow (R), dos (R), gcloud-clarify (O), evaluate (R), devops (R), mlops (O), finops (O), service-assessment (O), tcop (O), story (R), presentation (R)
+- framework (R), glossary (O), data-model (O), datascout (O), wardley (R), wardley-gameplay (O), wardley-climate (R), adr (O), sow (R), dos (R), gcloud-clarify (O), evaluate (R), devops (R), mlops (O), finops (O), service-assessment (O), tcop (O), story (R), presentation (R)
 
 **HLD** (external vendor document) - read by 12 commands:
 
@@ -710,8 +726,8 @@ principles-compliance → conformance → analyze → service-assessment → sto
 ## Version
 
 - **ArcKit Version**: 6.26.3
-- **Matrix Date**: 2026-12-09
-- **Commands Documented**: 76 core commands in the matrix; 152 community overlay and tooling commands in Community Overlay Dependencies
+- **Matrix Date**: 2026-12-14
+- **Commands Documented**: 76 core commands in the matrix; 161 community overlay and tooling commands in Community Overlay Dependencies
 - **Matrix Rows**: 65 (63 commands + 2 external documents)
 - **Note**: `/arckit:build`, `/arckit:customize`, `/arckit:export-okf`, `/arckit:graph-report`, `/arckit:health`, `/arckit:impact`, `/arckit:import-okf`, `/arckit:init`, `/arckit:navigator`, `/arckit:pages`, `/arckit:search`, `/arckit:start`, `/arckit:template-builder` are not in the matrix. They need no earlier documents, or they work across whatever the project already holds rather than on particular documents, and no other command reads their output
 

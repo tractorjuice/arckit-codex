@@ -272,13 +272,13 @@ Before completing the document, populate ALL document control fields in the head
 - `[VERSION]` → from `.arckit/references/version-detection.md`: "1.0" only when no earlier `ARC-{PROJECT_ID}-WDOC-v*.md` exists
 - `[DATE]` / `[YYYY-MM-DD]` → Current date in YYYY-MM-DD format
 - `[DOCUMENT_TYPE_NAME]` → "Wardley Doctrine Assessment"
-- `[COMMAND]` → "arckit.wardley.doctrine"
+- `[COMMAND]` → "arckit.wardley-doctrine"
 
 *User-provided fields* (extract from project metadata or user input):
 
 - `[PROJECT_NAME]` → Full project name from project metadata or user input
 - `[OWNER_NAME_AND_ROLE]` → Document owner (prompt user if not in metadata)
-- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; `${default_classification}` applies only where that regime falls through to user config.
+- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; Where that regime falls through to user config, `default_classification` from the Resolved ArcKit options applies; use `${default_classification}` only when they list none.
 
 *Calculated fields*:
 

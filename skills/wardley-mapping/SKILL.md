@@ -4,8 +4,8 @@ description: 'Wardley Mapping reference for a map, a positioning question or a s
   read: value-chain decomposition, evolution stages, OnlineWardleyMaps syntax, gameplay,
   doctrine and climatic patterns, build-versus-buy and inertia. Also loaded while
   a WARD artefact is being written. Not needed when the request is for a governed
-  Wardley artefact with document control; the $arckit-wardley, wardley.value-chain,
-  wardley.doctrine, wardley.gameplay and wardley.climate commands produce those.'
+  Wardley artefact with document control; the $arckit-wardley, wardley-value-chain,
+  wardley-doctrine, wardley-gameplay and wardley-climate commands produce those.'
 ---
 
 # Wardley Mapping

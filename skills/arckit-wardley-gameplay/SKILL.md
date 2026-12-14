@@ -353,7 +353,7 @@ Create the gameplay analysis document using the template:
 - **If not found**: Read `.arckit/templates/wardley-gameplay-template.md` (default)
 - **Then read** `.arckit/templates/_partials/RENDERING.md` and resolve the `<!-- DOC-CONTROL-HEADER -->` marker in the template before writing. Do not hand-write the Document Control table: the partial `RENDERING.md` selects is the only source of the 14 standard fields and of the classification ladder.
 
-> **Tip**: Users can customise templates with `$arckit-customize wardley.gameplay`
+> **Tip**: Users can customise templates with `$arckit-customize wardley-gameplay`
 
 ---
 
@@ -375,13 +375,13 @@ Before completing the document, populate ALL document control fields in the head
 - `[DATE]` / `[YYYY-MM-DD]` → Current date in YYYY-MM-DD format
 - `[DOCUMENT_TYPE_NAME]` → "Wardley Gameplay Analysis"
 - `ARC-[PROJECT_ID]-WGAM-{NNN}-v[VERSION]` → Construct using format above
-- `[COMMAND]` → "arckit.wardley.gameplay"
+- `[COMMAND]` → "arckit.wardley-gameplay"
 
 *User-provided fields* (extract from project metadata or user input):
 
 - `[PROJECT_NAME]` → Full project name from project metadata or user input
 - `[OWNER_NAME_AND_ROLE]` → Document owner (prompt user if not in metadata)
-- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; `${default_classification}` applies only where that regime falls through to user config.
+- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; Where that regime falls through to user config, `default_classification` from the Resolved ArcKit options applies; use `${default_classification}` only when they list none.
 
 *Calculated fields*:
 

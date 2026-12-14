@@ -466,7 +466,7 @@ Before completing the document, populate ALL document control fields in the head
 
 - `[PROJECT_NAME]` → Full project name from project metadata or user input
 - `[OWNER_NAME_AND_ROLE]` → Document owner (prompt user if not in metadata)
-- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; `${default_classification}` applies only where that regime falls through to user config.
+- **Classification** → comes from the resolved Document Control header, not from a placeholder. `_partials/RENDERING.md` fixes the ladder from the artefact's own regime; Where that regime falls through to user config, `default_classification` from the Resolved ArcKit options applies; use `${default_classification}` only when they list none.
 
 *Calculated fields*:
 
@@ -531,7 +531,7 @@ The Wardley Map document must include:
      - **Where the Source is a value chain, copy its visibility verbatim.** That WVCH
        artefact owns visibility; this map owns evolution. A component sourced to a
        value chain but absent from it, or carrying a different visibility, fails the
-       same check. If the value chain is wrong, fix it with `/arckit:wardley.value-chain`
+       same check. If the value chain is wrong, fix it with `/arckit:wardley-value-chain`
        and re-run — do not silently diverge here.
 
 4. **Evolution Analysis**:
@@ -936,6 +936,6 @@ After completing this command, consider running:
 - `/arckit:roadmap` -- Create strategic roadmap from evolution analysis
 - `/arckit:strategy` -- Synthesise Wardley insights into architecture strategy
 - `/arckit:research` -- Research vendors for Custom-Built components *(when Custom-Built components identified that need market research)*
-- `/arckit:wardley.doctrine` -- Assess organizational doctrine maturity
-- `/arckit:wardley.gameplay` -- Identify strategic plays from the map
-- `/arckit:wardley.climate` -- Assess climatic patterns affecting components
+- `/arckit:wardley-doctrine` -- Assess organizational doctrine maturity
+- `/arckit:wardley-gameplay` -- Identify strategic plays from the map
+- `/arckit:wardley-climate` -- Assess climatic patterns affecting components
