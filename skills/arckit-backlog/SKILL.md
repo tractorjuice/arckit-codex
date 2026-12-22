@@ -1120,7 +1120,7 @@ Read `.arckit/skills/mermaid-syntax/references/flowchart.md` for official Mermai
 
 Create visual dependency representation:
 
-```markdown
+````markdown
 ## Appendix B: Dependency Graph
 
 ### Sprint 1 → Sprint 2 Dependencies
@@ -1155,7 +1155,7 @@ flowchart TD
     style S1 fill:#E3F2FD
     style S2 fill:#FFF3E0
     style Future fill:#E8F5E9
-```text
+```
 
 ### Sprint 2 → Sprint 3 Dependencies
 
@@ -1189,11 +1189,11 @@ flowchart TD
     style S3 fill:#FFF3E0
     style S4 fill:#E8F5E9
     style S3Plus fill:#F3E5F5
-```text
+```
 
 [... continue for all sprints ...]
 
-```
+````
 
 ### Step 11: Generate Epic Overview
 

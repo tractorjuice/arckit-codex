@@ -22,10 +22,13 @@
 /arckit:pages Generate documentation site for this repository
 ```
 
+You can run Pages from a subfolder. It uses the nearest `projects/` folder with a numbered project, here or in a folder above, and looks no higher than the Git repository or worktree you started the session in. If that has no ArcKit project, Pages writes nothing, leaves the site of any repository around it alone and tells you so. Your `projects/` folder, a project folder or a project's `external/` folder can be a repository of its own, such as a submodule: from there, Pages still finds the ArcKit repository. A Git worktree below `external/` is the exception: Pages treats it as separate. If you reach a folder through a link, Pages goes by the repository the folder is really in.
+
 Output:
 
 - `docs/index.html` - Main documentation site
 - `docs/manifest.json` - Document index
+- `docs/health.json` - Counts for the dashboard's health panel. Written by `/arckit:health`, so only there once you have run it.
 - `docs/llms.txt` - only with `LLMS=true`: an index for AI agents and crawlers ([llmstxt.org](https://llmstxt.org/) format) linking to every artifact, guide, and project. Without the flag, an `llms.txt` an earlier run generated is removed. Hand-curated `docs/llms.txt` files (without the ArcKit generation marker) are never touched.
 - `docs/telemetry.json` - Session telemetry rollup (newer-first, capped at 50 sessions). Written by the `session-learner.mjs` Stop hook when `docs/` exists; powers the dashboard's Session Telemetry + Recent Sessions panels.
 
@@ -34,10 +37,14 @@ Output:
 A governance site can hold client-confidential or live-tender material, so the command is cautious by default:
 
 - **Nothing is published by the command.** It writes files to `docs/` only. They go public when you commit and push them and the repository is public or GitHub Pages is on.
+- **The index lists your documents without repeating what they say.** For each one, `docs/manifest.json` holds the title and path, the owner, status, classification and dates, and the requirement and document IDs in it. A GitHub Pages site can be public while its repository is private, so check that everyone may see those details.
+- **Those details come from the document's own table**: the one with its Document ID, or else its Document Control section or a table above its first section. It has to show as a table in a Markdown viewer, so it needs a line of dashes (`|---|---|`) under its first row. If the document has no such table, they stay empty.
+- **The health panel gets counts only.** `docs/health.json` holds each project's findings by rule and severity. What a finding says can quote a document, so it goes to `.arckit/memory/health/report.json`, which stays out of Git.
+- **Update a site made with ArcKit 6.28.0 or earlier.** Those versions also copied rows from tables in your documents into the index, and put every health finding in full in `docs/health.json`. Run `/arckit:pages` again, then commit and push `docs/`. Older versions of both files stay in the repository's Git history, where anyone who can read the repository can still find them.
 - **The vendor ranking is opt-in.** The ranked summary of `vendors/scores.json` (vendor names, weighted totals, category averages) goes into `docs/manifest.json` only with `VENDOR_SCORES=true`.
 - **`llms.txt` is opt-in.** An index built for AI crawlers is written only with `LLMS=true`.
-- **Every run reports what it indexed**: how many artefacts and vendor documents went into `docs/`, which artefacts are marked above OFFICIAL in their Document Control, and whether the ranking and `llms.txt` were included.
-- **To keep a project out of the site completely**, put it in a directory git ignores. The command skips it.
+- **Every run reports what it indexed**: how many artefacts and vendor documents went into `docs/`, which artefacts are marked above OFFICIAL in their Document Control, and whether the ranking and `llms.txt` were included. It knows the equivalent levels in ArcKit's other classification schemes too (Australia, Austria, Canada, France, the Netherlands, the UAE and the United States), such as `OFFICIAL:Sensitive` or `Diffusion Restreinte`. It may miss a marking from any other scheme, so check those documents yourself.
+- **To keep a project or a file out of the site completely**, make Git ignore it. Pages leaves it out, also when a link leads to it. A file that is already in Git still counts, so take it out of Git first. If Git doesn't say which files it ignores, for example because it isn't installed, Pages writes nothing and tells you why.
 
 ```bash
 /arckit:pages LLMS=true VENDOR_SCORES=true   # include both opt-in outputs
@@ -170,9 +177,13 @@ Supported diagram types:
 |-----------|---------|---------|
 | Styling | GOV.UK Frontend | 5.13.0 |
 | Markdown | marked.js | 15.0.6 |
-| Diagrams | mermaid.js | 11.15.0 |
+| Diagrams | mermaid.js | 12.4.1 |
 
 All libraries loaded from CDN for easy updates.
+
+### Mermaid runtime compatibility
+
+Generated pages use Mermaid 12.4.1, set to keep the look diagrams had before Mermaid 12: the classic appearance, the `dagre` layout for the diagram types that used it, and the same box widths. C4 diagrams use Mermaid 12's new C4 shapes. Mermaid 12 requires a modern ES2024 browser (Safari 17.4 or later). Local diagram tooling requires Node.js 22.13 or later, including the Mermaid CLI. The generated site loads Mermaid from jsDelivr, so viewing diagrams requires access to that CDN.
 
 ---
 

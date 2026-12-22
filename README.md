@@ -108,11 +108,12 @@ cp -r /path/to/arckit-codex/agents/* .codex/agents/
 
 **Step 3: Lifecycle Hooks**
 
-Copy the Codex hook runner referenced by `config.toml`:
+Copy the Codex hook runner referenced by `config.toml`, with the files it loads from `hooks/` and `config/`:
 
 ```bash
-mkdir -p .codex/hooks
-cp /path/to/arckit-codex/hooks/arckit-codex-hook.mjs .codex/hooks/
+mkdir -p .codex/hooks .codex/config
+cp /path/to/arckit-codex/hooks/*.mjs .codex/hooks/
+cp /path/to/arckit-codex/config/*.mjs .codex/config/
 ```
 
 The hook wiring in `config.toml` enables:
@@ -134,7 +135,7 @@ cp -r /path/to/arckit-codex/schemas/* .arckit/schemas/
 cp /path/to/arckit-codex/scripts/validate-handoff.mjs .arckit/scripts/
 ```
 
-MCP servers require no API keys except for Google Developer Knowledge (`GOOGLE_API_KEY`) and Data Commons (`DATA_COMMONS_API_KEY`). AWS Knowledge and Microsoft Learn work without authentication.
+MCP servers require no API keys except for Google Developer Knowledge (`GOOGLE_API_KEY`) and Data Commons (`DATA_COMMONS_API_KEY`). AWS Knowledge and Microsoft Learn work without authentication. Set the two keys in your environment: ArcKit's settings pass them with `env_http_headers`, which names the variable, because Codex ignores `headers`.
 
 ## Skills
 

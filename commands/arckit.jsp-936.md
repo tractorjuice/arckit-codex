@@ -802,7 +802,7 @@ For **each AI component**, document assurance activities across **all 8 ArcKit l
 
 **Example**:
 
-```markdown
+````markdown
 #### Phase 3: Architecture - Threat Detection Model
 
 **System Architecture**:
@@ -820,7 +820,7 @@ graph TB
     J --> K[ML Ops Team]
     L[Secure Storage] --> D
     D --> L
-```text
+```
 
 **AI Pipeline Architecture**:
 2. **Ingestion**: Receive satellite imagery, validate format/metadata
@@ -902,7 +902,7 @@ graph TB
 - ✅ Failure mode analysis (2 Apr 2025): Identified 5 failure modes, designed protections
 - ✅ Security threat modelling (10 Apr 2025): STRIDE analysis, 12 threats identified, mitigations documented
 
-```
+````
 
 ### Phase 4: Algorithm Design
 

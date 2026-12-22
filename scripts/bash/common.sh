@@ -36,16 +36,265 @@ log_error() {
 # shape the other handles. Declared in scripts/check-common-parity.py, which
 # enforces parity everywhere else in this file (#766).
 find_repo_root() {
-    local current_dir="$PWD"
-    while [[ "$current_dir" != "/" ]]; do
-        if [[ -d "$current_dir/projects" ]]; then
-            echo "$current_dir"
+    local found
+    if found="$(locate_repo_root projects)"; then
+        echo "$found"
+        return 0
+    fi
+    if [[ -n "$found" ]]; then
+        log_error "Not in an ArcKit project (no projects/ directory found). The search stopped at $found: ArcKit doesn't look above a Git checkout's root."
+    else
+        log_error "Not in an ArcKit project (no projects/ directory found)"
+    fi
+    exit 1
+}
+
+# ── Finding the repository ──
+#
+# The same search as in the plugin's hooks/hook-utils.mjs, function by function.
+# tests/plugin/test_repo_discovery.py runs every copy over the same layouts.
+# This one goes by a folder name ($marker), so it also accepts a repository with
+# no project in it yet and create-project.sh can make the first.
+
+# The repository the shell is in: the nearest folder from PWD up holding $1, no
+# higher than the Git checkout the session started in. Shared by both copies of
+# find_repo_root, which differ only in $1 and in their message. Prints the root
+# and succeeds, or prints the folder the search went no higher than, if any, and
+# fails.
+#
+# So in a session started in a checkout nested in an ArcKit repository, the
+# scripts leave that repository alone (#1248). Claude Code keeps the shell's cd
+# between commands, and ArcKit's session hook passes the folder the session
+# started in as ARCKIT_SESSION_DIR: after a cd from the repository into the
+# nested checkout, the repository is still found (#1259).
+locate_repo_root() {
+    local marker="$1" here limit root
+    here="$(search_path "$PWD" "$marker")"
+    limit="$(search_limit "$here" "$marker")"
+    if root="$(search_up "$here" "$marker" "$limit")"; then
+        echo "$root"
+        return 0
+    fi
+    echo "$limit"
+    return 1
+}
+
+# The path that a search from $1 goes by: $1 as given, unless a link on it leads
+# into another repository. The folders above the link show nothing of that
+# repository, so it is then where $1 really is, as if it had been entered
+# directly (#1275). Links in an ArcKit repository's projects/ are how it shares a
+# project, so there the path stays as given. $2 is the marker.
+search_path() {
+    local given="$1" marker="$2" real shown actual
+    real="$(cd "$given" 2>/dev/null && pwd -P)" || real="$given"
+    shown="$(arckit_around "$given" "$marker")"
+    actual="$(arckit_around "$real" "$marker")"
+    if [[ -n "$shown" ]] && has_project "$shown" && is_inside "$given" "$shown/projects"; then
+        echo "$given"
+        return 0
+    fi
+    # With no ArcKit repository there, the Git checkouts decide.
+    if [[ -z "$actual" ]]; then
+        shown="$(git_root "$given")"
+        actual="$(git_root "$real")"
+    fi
+    if [[ -z "$actual" || "$shown" -ef "$actual" ]]; then
+        echo "$given"
+    else
+        echo "$real"
+    fi
+}
+
+# The ArcKit repository that the folders named in $1 show; prints nothing when
+# there is none. Not the home folder, which holds most folders. $2 is the marker.
+arckit_around() {
+    local limit root
+    limit="$(checkout_of "$1" "$2")"
+    root="$(search_up "$1" "$2" "$limit")" || return 0
+    if ! is_home "$root"; then
+        echo "$root"
+    fi
+}
+
+# Whether the projects/ in $1 holds a numbered project.
+has_project() {
+    local entry
+    for entry in "$1"/projects/[0-9][0-9][0-9] "$1"/projects/[0-9][0-9][0-9]-*; do
+        if [[ -e "$entry" ]]; then
             return 0
         fi
-        current_dir="$(dirname "$current_dir")"
     done
-    log_error "Not in an ArcKit project (no projects/ directory found)"
-    exit 1
+    return 1
+}
+
+# The highest folder to search: the checkout the session started in while $1 is
+# inside it, otherwise $1's own. Prints nothing when there is no limit: outside
+# Git, and for a session started outside Git while $1 is inside the ArcKit folder
+# it started in or, when there was none, inside the start folder. $2 is the
+# marker.
+search_limit() {
+    local here="$1" marker="$2" start checkout base
+    start="${CLAUDE_PROJECT_DIR:-${ARCKIT_SESSION_DIR:-}}"
+    # The shell's own form of the folder: on Windows the variable holds C:\...
+    if [[ -n "$start" ]] && start="$(cd "$start" 2>/dev/null && pwd)"; then
+        start="$(search_path "$start" "$marker")"
+        checkout="$(checkout_of "$start" "$marker")"
+        base="$checkout"
+        if [[ -z "$base" ]]; then
+            base="$(search_up "$start" "$marker" "")" || base="$start"
+        fi
+        if is_inside "$here" "$base"; then
+            echo "$checkout"
+            return 0
+        fi
+    fi
+    checkout_of "$here" "$marker"
+}
+
+# The nearest folder holding $2 from $1 up to $3, or all the way up when $3 is
+# empty; never / itself. People keep clones in ~/projects, so the home folder is
+# never the answer for a folder in a Git checkout. Prints the folder and
+# succeeds, or fails.
+search_up() {
+    local from="$1" marker="$2" limit="$3" dir="$1"
+    while [[ "$dir" != "/" ]]; do
+        if [[ -d "$dir/$marker" ]]; then
+            if is_home "$dir" && [[ -n "$(git_root "$from")" ]]; then
+                return 1
+            fi
+            echo "$dir"
+            return 0
+        fi
+        if [[ "$dir" -ef "$limit" ]]; then
+            return 1
+        fi
+        dir="${dir%/*}"
+        dir="${dir:-/}"
+    done
+    return 1
+}
+
+# The Git checkout $1 is in; prints nothing outside Git. One that belongs to an
+# ArcKit repository above it counts as part of that repository. $2 is the marker.
+checkout_of() {
+    local checkout owner=""
+    checkout="$(git_root "$1")"
+    if [[ -n "$checkout" ]]; then
+        owner="$(checkout_owner "$checkout" "$2")"
+    fi
+    if [[ -n "$owner" ]]; then
+        checkout_of "$owner" "$2"
+    else
+        echo "$checkout"
+    fi
+}
+
+# The nearest folder from $1 up that is a checkout: it has a .git folder, or the
+# .git file of a linked worktree or submodule. A .git in the home folder, kept
+# for settings files, doesn't make everything below it one. Prints nothing
+# outside Git.
+git_root() {
+    local dir="$1"
+    while [[ ! -e "$dir/.git" ]] || is_home "$dir"; do
+        if [[ "$dir" == "/" ]]; then
+            return 0
+        fi
+        dir="${dir%/*}"
+        dir="${dir:-/}"
+    done
+    echo "$dir"
+}
+
+# Whether $1 is a checkout made by `git worktree add`: the Git folder that its
+# .git file names holds a commondir file, which a submodule's doesn't.
+is_linked_worktree() {
+    local git_dir=""
+    if [[ -f "$1/.git" ]]; then
+        IFS= read -r git_dir < "$1/.git" || true
+    fi
+    git_dir="${git_dir%$'\r'}"
+    if [[ "$git_dir" != "gitdir: "* ]]; then
+        return 1
+    fi
+    git_dir="${git_dir#gitdir: }"
+    if [[ ! "$git_dir" =~ ^(/|[A-Za-z]:) ]]; then
+        git_dir="$1/$git_dir"
+    fi
+    [[ -e "$git_dir/commondir" ]]
+}
+
+# The ArcKit repository above the checkout $1 that the checkout is part of;
+# prints nothing when there is none. It is part of one when it is the
+# repository's projects/ folder, a numbered project folder in it, or at or below
+# a project's external/ folder. A linked worktree below external/ isn't, nor is a
+# checkout inside it: it is a place to work on a branch, not a project's document
+# (#1274). Names alone can't tell a project kept as a submodule from a client's
+# clone in ~/projects/001-acme, so the repository must pass can_own_checkouts
+# (#1259). $2 is the marker.
+checkout_owner() {
+    local dir="$1" marker="$2" root project="" folder="" in_worktree=""
+    while [[ "$dir" != "/" ]]; do
+        root="${dir%/*}"
+        root="${root:-/}"
+        if [[ "$dir" -ef "$root/projects" ]]; then
+            if [[ -n "$project" && ! "${project##*/}" =~ ^[0-9]{3}(-|$) ]]; then
+                return 0
+            fi
+            if [[ -n "$folder" && ! "$folder" -ef "$project/external" ]] || [[ -n "$in_worktree" ]]; then
+                return 0
+            fi
+            if can_own_checkouts "$root"; then
+                echo "$root"
+            fi
+            return 0
+        fi
+        # An ArcKit repository comes first, and the checkout isn't in its projects/.
+        if [[ -d "$dir/$marker" ]]; then
+            return 0
+        fi
+        if [[ -n "$folder" ]] && is_linked_worktree "$folder"; then
+            in_worktree=yes
+        fi
+        folder="$project"
+        project="$dir"
+        dir="$root"
+    done
+}
+
+# Whether a folder with projects/ is an ArcKit repository rather than a folder
+# of clones: it is in Git, or it has projects/000-global, which /arckit:init
+# creates, or ArcKit settings. ArcKit's session hooks create .arckit/memory in
+# any folder, so that is no sign, and the home folder never counts.
+can_own_checkouts() {
+    local entry
+    if is_home "$1"; then
+        return 1
+    fi
+    if [[ -n "$(git_root "$1")" || -d "$1/projects/000-global" ]]; then
+        return 0
+    fi
+    for entry in "$1/.arckit"/*; do
+        if [[ -e "$entry" && "${entry##*/}" != "memory" ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+is_home() {
+    [[ "$1" -ef "${HOME:-}" ]]
+}
+
+# Whether $1 is $2 or inside it, going by the folders named in $1.
+is_inside() {
+    local dir="$1"
+    until [[ "$dir" -ef "$2" ]]; do
+        if [[ "$dir" == "/" ]]; then
+            return 1
+        fi
+        dir="${dir%/*}"
+        dir="${dir:-/}"
+    done
 }
 
 # Get the next project number

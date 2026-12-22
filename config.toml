@@ -73,12 +73,12 @@ url = "https://learn.microsoft.com/api/mcp"
 [mcp_servers.google-developer-knowledge]
 type = "http"
 url = "https://developerknowledge.googleapis.com/mcp"
-headers = { "X-Goog-Api-Key" = "${GOOGLE_API_KEY}" }
+env_http_headers = { "X-Goog-Api-Key" = "GOOGLE_API_KEY" }
 
 [mcp_servers.datacommons-mcp]
 type = "http"
 url = "https://api.datacommons.org/mcp"
-headers = { "X-API-Key" = "${DATA_COMMONS_API_KEY}" }
+env_http_headers = { "X-API-Key" = "DATA_COMMONS_API_KEY" }
 
 [mcp_servers.govreposcrape]
 type = "http"

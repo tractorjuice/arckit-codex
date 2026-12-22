@@ -22,7 +22,9 @@ Two outputs are **off unless you ask for them**, because a governance site can h
 - `LLMS=true` writes a `docs/llms.txt` index (per the [llmstxt.org](https://llmstxt.org/) standard) so AI agents and crawlers can discover and fetch every artifact. Without it, an `llms.txt` an earlier run generated is removed; a hand-curated one (no ArcKit marker) is left alone.
 - `VENDOR_SCORES=true` includes the ranked vendor summary from `vendors/scores.json` (names, weighted totals, category averages) in `docs/manifest.json`. Without it, the ranking is left out.
 
-Every run reports what went into `docs/`, names any artefact marked above OFFICIAL, and reminds you that `docs/` only goes public when you commit and push it. Nothing is committed or published by this command. Project directories that git ignores are skipped entirely.
+Both count only when the user types them after the command. If you start the command yourself, the site is built without them, so if the user asked for one, tell them what to type.
+
+Every run reports what went into `docs/`, names any artefact marked above OFFICIAL, and reminds you that `docs/` only goes public when you commit and push it. Nothing is committed or published by this command. Files and folders that git ignores stay out of the site.
 
 ## Your Task
 
@@ -32,7 +34,7 @@ Generate a documentation site for this ArcKit repository.
 
 ## Steps 0–4: Handled by Hook
 
-**The `sync-guides` hook runs before this command and handles everything:**
+**When this command starts, the `sync-guides` hook runs first and handles everything:**
 
 1. Syncs all guide `.md` files from plugin to `docs/guides/`
 2. Extracts titles from each guide
@@ -41,9 +43,14 @@ Generate a documentation site for this ArcKit repository.
 5. Processes `pages-template.html` → writes `docs/index.html`
 6. Scans all projects, artifacts, vendors, external files → writes `docs/manifest.json` (the vendor-score ranking only with `VENDOR_SCORES=true`)
 7. Writes `docs/llms.txt` (llmstxt.org format) only with `LLMS=true`; otherwise removes one an earlier run generated, and never touches a hand-curated one
-8. Reads each indexed artefact's Document Control classification and reports the result in a CONFIDENTIALITY section
+8. Takes the text of findings out of a `docs/health.json` that ArcKit 6.28.0 or earlier wrote
+9. Reads each indexed artefact's Document Control classification and reports the result in a CONFIDENTIALITY section
 
-**CRITICAL: The hook's hook context contains ALL document stats you need. Use ONLY those stats for the Step 5 summary. Do NOT call any tools — no Read, Write, Glob, Grep, or Bash. Do NOT read manifest.json or any other file. The hook has already written docs/index.html and docs/manifest.json (and docs/llms.txt only if the user passed LLMS=true). Go directly to Step 5: output the hook's CONFIDENTIALITY section verbatim, then the summary using the stats from the hook context.**
+**If no hook context is present** for this run (neither "Pages Pre-processor Complete" nor "ArcKit Pages: nothing written"), the hook has not built the site, so never report that it has. The hook's output from an earlier run in the conversation doesn't count. Say that the site was not built, and that `docs/` may be out of date or incomplete. If you started the command yourself, ask the user to type `/arckit:pages` at the start of a message. If they already did, the hook failed or is turned off: suggest checking that Node.js is installed and hooks are allowed. Then stop. Do not call any tools and do not write the site yourself. Skip everything below.
+
+**If the hook context is headed "ArcKit Pages: nothing written"**, the hook found no ArcKit project from this folder, couldn't tell which files git ignores, or couldn't build the site, and wrote nothing. Follow its "What to do" section: tell the user that Pages wrote nothing, why, and how to fix it, then stop. Do not call any tools and do not write the site yourself. Skip everything below.
+
+**CRITICAL: Otherwise, the hook's hook context contains ALL document stats you need. Use ONLY those stats for the Step 5 summary. Do NOT call any tools — no Read, Write, Glob, Grep, or Bash. Do NOT read manifest.json or any other file. The hook has already written docs/index.html and docs/manifest.json (and docs/llms.txt only if the user passed LLMS=true). Go directly to Step 5: output the hook's CONFIDENTIALITY section verbatim, then the summary using the stats from the hook context.**
 
 The following reference sections document the manifest structure and data tables used by the hook. They are preserved here for maintenance reference only — the command does not need to process them.
 
@@ -751,4 +758,4 @@ Next Steps:
 
 ---
 
-**Remember**: The `sync-guides` hook handles ALL I/O before this command runs — guide sync, title extraction, repo info, template processing, project scanning, and manifest generation. The command MUST output the Step 5 summary using ONLY the stats from the hook's hook context. Do NOT call any tools — no Read, no Glob, no Write, no Bash. The hook's stats are the single source of truth.
+**Remember**: The `sync-guides` hook handles ALL I/O — guide sync, title extraction, repo info, template processing, project scanning, and manifest generation. If there is no hook context for this run, or it reports that nothing was written, say so and stop. Otherwise the command MUST output the Step 5 summary using ONLY the stats from the hook's hook context. Do NOT call any tools — no Read, no Glob, no Write, no Bash. The hook's stats are the single source of truth.
