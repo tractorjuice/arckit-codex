@@ -11,8 +11,8 @@
 
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { DOC_TYPES } from '../config/doc-types.mjs';
 
@@ -242,6 +242,41 @@ function isHome(dir) {
 
 // ── END of the search ──
 
+/**
+ * The repository a hook on a written ARC-* file works in: the one whose
+ * project folder holds the file when the session is in that repository, so a
+ * session in a nested checkout still has its writes into the repository around
+ * it recorded, and otherwise the session's own. An ArcKit-shaped tree
+ * elsewhere, such as a test fixture, is then left alone (#1259, #1269). The
+ * plugin's copy also tries the folder the session started in, which Codex
+ * doesn't give a hook.
+ */
+export function findWriteRoot(filePath, cwd) {
+  const here = resolve(cwd);
+  const root = findArtefactRoot(resolve(here, filePath), here);
+  // Every session is in the home folder, so for one in a checkout that says nothing.
+  const isSessions = root !== null && !(isHome(root) && gitRoot(here) !== null)
+    && [here, realPath(here)].some((dir) => contains(root, dir));
+  return isSessions ? root : findRepoRoot(here);
+}
+
+// The repository whose projects/ holds the file, at any depth in a project
+// folder, or null: also when the file belongs to something kept in the project
+// (see isHeldInside), to a checkout that a folder of clones holds, or to the
+// checkout in the project folder that the session started in.
+function findArtefactRoot(file, start) {
+  for (let project = dirname(file); project !== dirname(project); project = dirname(project)) {
+    const projects = dirname(project);
+    const root = dirname(projects);
+    if (!samePath(projects, join(root, 'projects')) || !isArcKitProjectsDir(projects)) continue;
+    if (isArcKitProjectsDir(join(project, 'projects')) || isHeldInside(project, file)) return null;
+    const below = foldersBelow(project, file).filter(isCheckout);
+    if ([projects, project, ...below].some(isCheckout) && !canOwnCheckouts(root)) return null;
+    return below.some((dir) => contains(dir, start)) ? null : root;
+  }
+  return null;
+}
+
 // ── A document's place ──
 //
 // KEEP IDENTICAL in plugins/arckit-claude/hooks/hook-utils.mjs and
@@ -249,12 +284,14 @@ function isHome(dir) {
 // marker; tests/plugin/sync-guides-codex-parity.test.mjs compares them.
 
 // Whether a file in a project folder belongs to something kept there that has
-// documents of its own: an ArcKit repository, or a checkout in external/, such
-// as a supplier's.
+// documents of its own: an ArcKit repository, which can be the folder itself
+// for a file in its own projects/, or a checkout in external/, such as a supplier's.
 function isHeldInside(project, file) {
   const folders = foldersBelow(project, file);
   const inExternal = folders.length > 0 && samePath(folders[0], join(project, 'external'));
-  return folders.some((dir) => isArcKitProjectsDir(join(dir, 'projects')) || (inExternal && isCheckout(dir)));
+  // The project folder itself is one when the file is in its own projects/.
+  const inOwnProjects = folders.length > 0 && samePath(folders[0], join(project, 'projects')) && isArcKitProjectsDir(folders[0]);
+  return inOwnProjects || folders.some((dir) => isArcKitProjectsDir(join(dir, 'projects')) || (inExternal && isCheckout(dir)));
 }
 
 // The folders below `top` on the way down to `file`, highest first.
@@ -283,6 +320,47 @@ export function projectRelPath(root, filePath) {
 
 // ── END of a document's place ──
 
+// ── The default document ──
+
+// The site opens the global architecture principles first (#1255). Only a PRIN
+// document counts: PRIN-COMP assesses a project against the principles and is
+// not them. Of several versions the newest by number wins, so v1.10 is newer
+// than v1.9. An entry with no documentId, from an older index, goes by its path.
+const PRINCIPLES_ID_RE = /^ARC-000-PRIN-v(\d+)(?:\.(\d+))?$/;
+
+function principlesVersion(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  const id = typeof entry.documentId === 'string' && entry.documentId
+    ? entry.documentId
+    : basename(String(entry.path || '')).replace(/\.md$/, '');
+  const m = id.match(PRINCIPLES_ID_RE);
+  return m ? [Number(m[1]), Number(m[2] || 0)] : null;
+}
+
+/**
+ * Marks the newest global principles entry in `entries` with isDefault, takes
+ * the mark off every other entry, and returns that entry, or null when there
+ * is none. sync-guides.mjs (the full scan) and the incremental update on a
+ * write both call it, so they can't choose differently.
+ */
+export function markDefaultPrinciples(entries) {
+  let best = null;
+  let bestVersion = null;
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    if (entry && typeof entry === 'object') delete entry.isDefault;
+    const version = principlesVersion(entry);
+    if (!version) continue;
+    if (!bestVersion || version[0] > bestVersion[0] || (version[0] === bestVersion[0] && version[1] > bestVersion[1])) {
+      best = entry;
+      bestVersion = version;
+    }
+  }
+  if (best) best.isDefault = true;
+  return best;
+}
+
+// ── END of the default document ──
+
 // ── Ignored files ──
 //
 // KEEP IDENTICAL in plugins/arckit-claude/hooks/hook-utils.mjs and
@@ -298,31 +376,103 @@ export function projectRelPath(root, filePath) {
  * Ignored isn't untracked: a document written a moment ago isn't in Git yet and
  * still counts as published, and a file in Git always does.
  *
- * When Git gives no answer in a repository, every path counts as ignored and
- * `problem` says why: a site can be public, and nobody knows then what must stay
- * out of it. Git may not be installed, may need more than `timeout` milliseconds
- * for all the calls, or may refuse a folder that another user owns. Outside a
- * repository nothing is ignored.
+ * A path whose real place is in a repository that Git in `root` doesn't read,
+ * one a link leads to or one in a folder that isn't in Git, is asked about with
+ * that repository's rules as well, and with those of every such repository
+ * around it (#1269). Git never runs in it, because Git
+ * obeys the settings of the repository it runs in: see elsewhereIgnoredNames.
+ *
+ * When Git gives no answer in a repository, every path in it counts as ignored
+ * and `problem` says why: a site can be public, and nobody knows then what must
+ * stay out of it. Git may not be installed, may need more than `timeout`
+ * milliseconds for the calls in root, or as long again for those elsewhere, or
+ * may refuse a folder that another user owns.
+ * Outside a repository nothing is ignored.
  */
 export function gitIgnoredPaths(root, paths, timeout = 10000) {
   if (paths.length === 0) return { ignored: new Set(), problem: null };
+  const end = Date.now() + timeout;
   const here = realPath(root);
   const repository = repositoryAround(here);
   const names = new Map(); // what to ask Git about → the paths it answers for
+  const elsewhere = new Map(); // a repository Git in root doesn't read → its names → the paths
+  const add = (map, key, path) => {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(path);
+  };
   for (const path of paths) {
     const place = realPath(join(root, path));
     const name = relative(here, place).split(sep).join('/');
-    for (const asked of new Set(name !== '' && isBelow(repository ?? here, place) ? [path, name] : [path])) {
-      if (!names.has(asked)) names.set(asked, []);
-      names.get(asked).push(path);
+    for (const asked of new Set(name !== '' && isBelow(repository ?? here, place) ? [path, name] : [path])) add(names, asked, path);
+    // Every repository around it that Git in root doesn't read, from the
+    // innermost out: one can ignore the checkout that another one is. Not root's
+    // own or one in it, which Git in root reads. Past the innermost, not one
+    // around root's own either: Git in root doesn't apply its rules to root's
+    // files. And never one in the home folder, kept for settings files, whose
+    // rules often ignore everything.
+    for (let other = repositoryAround(place), innermost = true; other !== null;
+      other = other === dirname(other) ? null : repositoryAround(dirname(other)), innermost = false) {
+      if (repository !== null && (samePath(other, repository) || isBelow(repository, other))) break;
+      if (repository !== null && !innermost && isBelow(other, repository)) break;
+      if (isHome(other)) continue;
+      if (!elsewhere.has(other)) elsewhere.set(other, new Map());
+      add(elsewhere.get(other), relative(other, place).split(sep).join('/') || '.', path);
     }
   }
+  const ignored = new Set();
   try {
-    const ignored = ignoredNames(root, [...names.keys()], Date.now() + timeout);
-    return { ignored: new Set(ignored.flatMap((name) => names.get(name))), problem: null };
+    for (const name of ignoredNames(root, [...names.keys()], end)) for (const path of names.get(name)) ignored.add(path);
   } catch (error) {
-    return repository === null ? { ignored: new Set(), problem: null } : { ignored: new Set(paths), problem: error.message };
+    if (repository !== null) return { ignored: new Set(paths), problem: error.message };
   }
+  // A time of their own: a slow answer in root mustn't leave them none.
+  const elsewhereEnd = Date.now() + timeout;
+  let problem = null;
+  for (const [other, asked] of elsewhere) {
+    try {
+      for (const name of elsewhereIgnoredNames(other, [...asked.keys()], elsewhereEnd)) for (const path of asked.get(name)) ignored.add(path);
+    } catch (error) {
+      for (const list of asked.values()) for (const path of list) ignored.add(path);
+      problem ??= error.message;
+    }
+  }
+  return { ignored, problem };
+}
+
+/**
+ * The names that a repository's own rules ignore, for one that Git in the
+ * ArcKit repository doesn't read. Git doesn't run in it: it would obey its
+ * settings, and core.fsmonitor names a command that Git runs. So Git runs in an
+ * empty Git folder that ArcKit makes, pointed at that repository's files, and
+ * reads nothing but the rules in their .gitignore files and, copied, the rules
+ * in its info/exclude. With no index, Git can't tell a file that is in Git in
+ * spite of a rule, so that one counts as ignored too.
+ */
+function elsewhereIgnoredNames(repository, names, end) {
+  const gitDir = mkdtempSync(join(tmpdir(), 'arckit-git-dir-'));
+  try {
+    for (const folder of ['objects', 'refs', 'info']) mkdirSync(join(gitDir, folder));
+    writeFileSync(join(gitDir, 'HEAD'), 'ref: refs/heads/main\n');
+    const exclude = join(ownGitDir(repository) ?? repository, 'info', 'exclude');
+    if (isFile(exclude)) writeFileSync(join(gitDir, 'info', 'exclude'), readText(exclude) ?? '');
+    // The two settings `git init` gives a repository from its disk.
+    const settings = [`core.ignorecase=${existsSync(join(repository, '.GIT'))}`, `core.precomposeunicode=${process.platform === 'darwin'}`];
+    return ignoredNames(repository, names, end, { gitDir, settings });
+  } finally {
+    rmSync(gitDir, { recursive: true, force: true });
+  }
+}
+
+// The Git folder that holds a repository's info/: its .git folder, or for a
+// linked worktree or submodule the one its .git file names, or theirs in common.
+function ownGitDir(repository) {
+  const dotGit = join(repository, '.git');
+  if (isDir(dotGit)) return dotGit;
+  const named = /^gitdir: (.+)/.exec(readText(dotGit) ?? '')?.[1].trim();
+  if (!named) return null;
+  const gitDir = resolve(repository, named);
+  const common = isFile(join(gitDir, 'commondir')) ? readText(join(gitDir, 'commondir')).trim() : '';
+  return common ? resolve(gitDir, common) : gitDir;
 }
 
 /**
@@ -334,12 +484,14 @@ export function gitIgnoredPaths(root, paths, timeout = 10000) {
  * about its own files. Git runs in no other repository: it obeys the settings of
  * the one it runs in, which can name a command, and a supplier's repository
  * unpacked into external/ came with its own. Submodules are the ones
- * `git status` runs in as well.
+ * `git status` runs in as well. With `empty`, Git runs in that empty Git folder
+ * instead, with these settings, and reads only the rules in root's files.
  */
-function ignoredNames(root, names, end) {
+function ignoredNames(root, names, end, empty = null) {
+  const where = empty === null ? [] : [`--git-dir=${empty.gitDir}`, `--work-tree=${root}`, ...empty.settings.flatMap((setting) => ['-c', setting])];
   const git = (args, input = '') => {
-    const { status, stdout, stderr, error } = spawnSync('git', ['-c', 'core.fsmonitor=', ...args], {
-      cwd: root,
+    const { status, stdout, stderr, error } = spawnSync('git', [...where, '-c', 'core.fsmonitor=', ...args], {
+      cwd: empty === null ? root : empty.gitDir,
       input,
       encoding: 'utf8',
       timeout: Math.max(1, end - Date.now()),
@@ -365,10 +517,14 @@ function ignoredNames(root, names, end) {
   const key = (name) => (ignoresCase ? spell(name).toLowerCase() : spell(name));
   const listFiles = (options, folders) => git(['ls-files', '-z', ...options, '--',
     ...folders.map((folder) => `:(literal${ignoresCase ? ',icase' : ''})${folder}`)]);
+  // '.' too, for a repository asked about its own folder.
   const withFoldersAbove = (paths) => {
     const keys = new Set();
     for (const path of paths) {
-      for (let at = path.replace(/\/$/, ''); at !== '.' && !keys.has(key(at)); at = dirname(at)) keys.add(key(at));
+      for (let at = path.replace(/\/$/, ''); !keys.has(key(at)); at = dirname(at)) {
+        keys.add(key(at));
+        if (at === '.') break;
+      }
     }
     return keys;
   };
@@ -400,15 +556,20 @@ function ignoredNames(root, names, end) {
 
   // Only the rules are asked about here. With the files in Git as well, the name
   // is a pattern: an ignored quote[1].pdf would pass because quote1.pdf is in Git.
-  const matched = new Set(git(['check-ignore', '--no-index', '-z', '--stdin'], [...own].map((name) => `${spell(name)}\0`).join('')));
+  // Not '.': Git never ignores its own top folder, though a rule such as * fits it.
+  const matched = new Set(git(['check-ignore', '--no-index', '-z', '--stdin'], [...own].filter((name) => name !== '.').map((name) => `${spell(name)}\0`).join('')));
   const ignored = new Set([...own].filter((name) => matched.has(spell(name)) && !inGit.has(key(name))));
 
   // Git has no folders, so it doesn't name one in which it ignores every file.
   const folders = names.filter((name) => own.has(name) && !ignored.has(name) && !inGit.has(key(name)) && isDir(join(root, name)));
   if (folders.length > 0) {
-    const shown = withFoldersAbove(listFiles(['--others', '--exclude-standard'], folders));
-    const hidden = withFoldersAbove(listFiles(['--others', '--ignored', '--exclude-standard'], folders)
-      .filter((path) => !basename(path).startsWith('.'))); // a .DS_Store in a new project doesn't make it one
+    // A folder is named once, not with every file in it, such as node_modules:
+    // the first list names one that holds a file Git doesn't ignore, the second
+    // one in which Git ignores every file.
+    const shown = withFoldersAbove(listFiles(['--others', '--exclude-standard', '--directory', '--no-empty-directory'], folders));
+    const hidden = withFoldersAbove(listFiles(['--others', '--ignored', '--exclude-standard', '--directory', '--no-empty-directory'], folders)
+      .filter((path) => (path.endsWith('/') // a .DS_Store in a new project doesn't make it one
+        ? listDir(join(root, path)).some((entry) => !entry.startsWith('.')) : !basename(path).startsWith('.'))));
     for (const name of folders) {
       if (hidden.has(key(name)) && !shown.has(key(name))) ignored.add(name);
     }
@@ -609,7 +770,12 @@ const DOC_CONTROL_RE = /^\|\s*\*\*([^*]+)\*\*\s*\|\s*(\S[^|]*|)\|/;
 // (e.g. Azure Security Benchmark "Backup & Recovery" historically used BR-1)
 // are handled by renaming the colliding IDs in the colliding templates rather
 // than constraining the scanner — see arckit-claude/templates/azure-research-template.md.
-const REQ_ID_PATTERN = /\b(BR-\d{1,3}|FR-\d{1,3}|NFR-[A-Z]+-\d{1,3}|NFR-\d{1,3}|INT-\d{1,3}|DR-\d{1,3})\b/g;
+//
+// An ID can carry the number of the project it belongs to, `001:FR-029`, when a
+// document cites another project's requirement. The prefix is captured, so
+// `001:FR-029` and FR-029 are two requirements (#1279).
+const REQ_ID_BODY = '(BR-\\d{1,3}|FR-\\d{1,3}|NFR-[A-Z]+-\\d{1,3}|NFR-\\d{1,3}|INT-\\d{1,3}|DR-\\d{1,3})';
+const REQ_ID_PATTERN = new RegExp(`(?:\\b(\\d{3}):)?\\b${REQ_ID_BODY}\\b`, 'g');
 
 export function extractDocControlFields(content) {
   const fields = {};
@@ -622,12 +788,77 @@ export function extractDocControlFields(content) {
   return fields;
 }
 
-export function extractRequirementIds(content) {
+/** The three-digit number of a project, from `001` or `001-portal`. */
+function projectNumber(project) {
+  return String(project || '').match(/^\d{3}/)?.[0] || null;
+}
+
+/**
+ * The requirement IDs a document mentions that belong to its own project: every
+ * unprefixed ID, and an ID prefixed with `ownProject`'s number (`001` or
+ * `001-portal`). An ID prefixed with another project's number, `002:FR-002`, is
+ * that project's and is left out; see extractRequirementRefs (#1279).
+ */
+export function extractRequirementIds(content, ownProject) {
+  const own = projectNumber(ownProject);
   const ids = new Set();
-  let m;
-  const re = new RegExp(REQ_ID_PATTERN.source, 'g');
-  while ((m = re.exec(content)) !== null) {
-    ids.add(m[1]);
+  for (const m of String(content).matchAll(REQ_ID_PATTERN)) {
+    if (!m[1] || m[1] === own) ids.add(m[2]);
+  }
+  return ids;
+}
+
+/**
+ * Every requirement ID a document mentions, as `NNN:ID`: a prefixed ID keeps its
+ * prefix, and an unprefixed one takes the number of `ownProject`, the project
+ * the document is in. With no `ownProject`, an unprefixed ID is returned bare.
+ */
+export function extractRequirementRefs(content, ownProject) {
+  const own = projectNumber(ownProject);
+  const refs = new Set();
+  for (const m of String(content).matchAll(REQ_ID_PATTERN)) {
+    const project = m[1] || own;
+    refs.add(project ? `${project}:${m[2]}` : m[2]);
+  }
+  return refs;
+}
+
+// The heading extractRequirementDetails reads: `### BR-001: Book` (the template
+// puts BR at h3 and FR, NFR, INT and DR at h4).
+const REQ_HEADING_RE = /^#{3,4}\s+((?:BR|FR|NFR(?:-[A-Z]+)?|INT|DR)-\d{1,3}):\s*(.+)/;
+
+// The labels that introduce a requirement cited, not stated: `**Relates To**:
+// BR-001`, `Derived From: 001:FR-029`, `| Depends On | FR-010 |`.
+const CITATION_LABEL = String.raw`(?:relates?|related)(?:\s+to)?|related\s+requirements?|derived\s+from|depends\s+on|dependenc(?:y|ies)|trace[sd]?\s+(?:to|from)|parent(?:\s+requirements?)?|supersedes|superseded\s+by|replaces|replaced\s+by|see\s+also|links?\s+to|linked\s+requirements?|conflicts?\s+with|refines|source\s+requirements?`;
+const CITATION_RE = new RegExp(String.raw`\*{0,2}\b(?:${CITATION_LABEL})\b\s*\*{0,2}\s*:`, 'i');
+const CITATION_CELL_RE = new RegExp(String.raw`^(?:${CITATION_LABEL})\s*:?$`, 'i');
+
+// The part of a line, or of a table cell, before any citation label.
+function statedText(text) {
+  const m = text.match(CITATION_RE);
+  return m ? text.slice(0, m.index) : text;
+}
+
+/**
+ * The requirement IDs a REQ document states as its own: those of its own
+ * project (see extractRequirementIds) that it mentions at least once other than
+ * as a citation. A mention after a citation label, such as a Relates To or
+ * Derived From value, or in a table row whose first cell is one, is a citation
+ * (#1279). Any other mention counts, whatever the format: a heading, a bullet,
+ * a plain `FR-001: The system shall` line, or any table cell.
+ */
+export function extractDefinedRequirementIds(content, ownProject) {
+  const ids = new Set();
+  for (const line of String(content).split('\n')) {
+    let stated;
+    if (/^\s*\|/.test(line)) {
+      const cells = line.trim().replace(/^\||\|$/g, '').split('|');
+      if (CITATION_CELL_RE.test(cells[0].replace(/\*/g, '').trim())) continue;
+      stated = cells.map(statedText).join(' | ');
+    } else {
+      stated = statedText(line);
+    }
+    for (const id of extractRequirementIds(stated, ownProject)) ids.add(id);
   }
   return ids;
 }
@@ -658,7 +889,7 @@ function parsePriorityValue(value) {
  * Returns array of { id, category, description, priority }, where priority
  * is one of REQUIREMENT_PRIORITIES.
  */
-export function extractRequirementDetails(content) {
+export function extractRequirementDetails(content, ownProject) {
   const requirements = [];
   const lines = content.split('\n');
 
@@ -673,7 +904,7 @@ export function extractRequirementDetails(content) {
 
   // Pattern for requirement headings: ### or #### BR-001: Description text
   // Template uses ### for BR, #### for FR/NFR/INT/DR — match both levels
-  const headingRe = /^#{3,4}\s+((?:BR|FR|NFR(?:-[A-Z]+)?|INT|DR)-\d{1,3}):\s*(.+)/;
+  const headingRe = REQ_HEADING_RE;
   // A Priority field: "**Priority**: MUST_HAVE", "**Priority:** Must Have"
   // or a "| Priority | MUST |" table row
   const priorityFieldRe = /^\s*(?:[-*]\s+)?\|?\s*\*{0,2}Priority\*{0,2}\s*(?::\*{0,2}|\|)\s*\*{0,2}\s*(.+)$/i;
@@ -720,7 +951,8 @@ export function extractRequirementDetails(content) {
   // Merge: also extract IDs via regex to catch requirements not under headings
   // (e.g. table rows, inline references, or unexpected heading levels)
   const headingIds = new Set(requirements.map(r => r.id));
-  const allIds = extractRequirementIds(content);
+  // `ownProject` keeps an ID the document names with its own prefix, `002:FR-003`.
+  const allIds = extractRequirementIds(content, ownProject);
   for (const id of allIds) {
     if (headingIds.has(id)) continue; // already captured via heading
     let category = 'Unknown';
