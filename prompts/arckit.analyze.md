@@ -60,6 +60,7 @@ Use this table to identify the primary data source for each detection pass. Only
 | I. UK Gov Compliance | Compliance Artifact Presence | Grep TCOP for per-point scores; Grep AIPB for risk level and principle status |
 | J. MOD SbD Compliance | Compliance Artifact Presence | Grep SECD-MOD for SbD principle scores and NIST CSF function scores |
 | K. Cross-Artifact Consistency | All hook tables (Document Control, coverage, cross-refs) | Hook data sufficient for all Pass K checks |
+| L. Unverified Sources | Requirements Inventory (priorities) | Grep the newest version of each artefact for Register rows matching `unverified\|unconfirmed`, then that same artefact for each of its own Doc IDs' markers with `\[{DocID}-C[0-9]+\]` (e.g. `\[TR-C[0-9]+\]`), reading only the matching lines |
 
 #### Targeted Read Examples
 
@@ -206,6 +207,13 @@ Load only minimal necessary context from each artifact:
   - Three Lines of Defence
   - Delivery Team Security Lead (DTSL) appointment
   - Supplier attestation (for vendor-delivered systems)
+
+**From the External References section of every artefact above, and of each `decisions/ARC-*-ADR-*.md` and `ARC-*-DPIA-*.md`** (if it has one), kept per artefact and read from the newest version of each document only (for ADRs, of each ADR number):
+
+- Document Register rows whose **Type** contains `unverified` or `unconfirmed` (their Doc IDs)
+- The Citations rows for those Doc IDs (citation ID and Doc ID only)
+
+A Doc ID belongs to the artefact whose Register defines it: `MN` can be unconfirmed notes in an ADR and signed-off minutes in the REQ. Never pool Doc IDs across artefacts.
 
 ### 3. Build Semantic Models
 
@@ -619,6 +627,10 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 - Data retention policy defined?
 - Data breach procedures defined?
 
+#### L. Unverified Sources
+
+A source is unverified when its Document Register **Type** contains `unverified` or `unconfirmed` (`.arckit/references/citation-instructions.md`, "Unverified Sources"). Take each artefact's unverified Doc IDs from Step 2; in hook mode, which skips Step 2, get them with Rule 2's targeted read: Grep each artefact for its own Register rows matching `unverified|unconfirmed`. In either mode use only the newest version of each document (for ADRs, of each ADR number). Then grep each such artefact for the inline markers of its own unverified Doc IDs only with the escaped, anchored pattern `\[{DocID}-C[0-9]+\]` (`\[TR-C[0-9]+\]` for Doc ID `TR`, so `TR2` or `XTR` don't match), reading only the matching lines. For each statement a marker sits on, check its other markers against the same artefact's Register: one citation to a verified source clears it. List every requirement, decision, driver, goal, benefit or risk left, whether or not it carries the `**Needs confirmation**` line. Give each one's ID, priority, the unverified sources and the role to confirm it. Order MUST_HAVE requirements first. A statement cited only to unverified sources with no `**Needs confirmation**` line is a finding of its own.
+
 ### 5. Severity Assignment
 
 Use this heuristic to prioritise findings:
@@ -649,6 +661,7 @@ Use this heuristic to prioritise findings:
 **HIGH**:
 
 - Duplicate or conflicting requirements
+- MUST_HAVE requirement cited only to unverified sources
 - Ambiguous security/performance attribute
 - Untestable acceptance criterion
 - Missing non-functional requirements category (no security, no performance)
@@ -668,6 +681,7 @@ Use this heuristic to prioritise findings:
 **MEDIUM**:
 
 - Terminology drift
+- Any other statement cited only to unverified sources
 - Missing optional non-functional requirement coverage
 - Underspecified edge case
 - Minor traceability gaps
@@ -1019,6 +1033,14 @@ Generate a comprehensive Markdown report and save it to `projects/{project-dir}/
 - [ ] Supplier attestation missing for vendor-delivered system
 
 **Deployment Readiness**: ✅ Ready / ⚠️ Issues to resolve / ❌ BLOCKED
+
+---
+
+## Unverified Sources (omit if none)
+
+| ID | Priority | Statement | Unverified sources | Confirm with | Marked |
+|----|----------|-----------|--------------------|--------------|--------|
+| {NFR-SEC-003} | MUST_HAVE | {summary} | {TR} | {Security Architect} | ✅ / ❌ |
 
 ---
 

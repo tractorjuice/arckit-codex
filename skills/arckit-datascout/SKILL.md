@@ -254,7 +254,7 @@ For each identified category, perform systematic research:
 
 ### Step 7: Evaluate Each Data Source
 
-Score each source against weighted criteria:
+Score each source against the rubric `.arckit/schemas/scoring-rubrics/uk-gov.yaml` for a UK Government project (its documents name a department, the NHS, MOD, GDS or TCoP), else `generic.yaml` beside it. Its weighted criteria:
 
 | Criterion | Weight |
 |-----------|--------|
@@ -264,6 +264,8 @@ Score each source against weighted criteria:
 | API Quality | 15% |
 | Compliance | 15% |
 | Reliability | 10% |
+
+So the scores come out the same on every run, record each as a `SourceRecord` from `.arckit/schemas/datascout-handoff.schema.json`, save them as the `datascout` input the header of `.arckit/scripts/rubric-score.mjs` describes, at `.arckit/tmp/rubric-score-{P}-{YYYYMMDDHHMMSS}.json` (never under `projects/`), and run `node .arckit/scripts/rubric-score.mjs <that file>`; afterwards delete it with `node .arckit/scripts/rubric-score.mjs --clean <that file>`. Don't write a helper script of your own. Use its scores as printed: a criterion it lists as `defaulted` had no evidence and took the rubric's default, so say so, never present it as evidence. If the file can't be written or the script can't run, score by hand by the same rubric and say in the document that the scores were not machine-checked. Give each bucket's `data_categories` as lowercase slugs for the data its requirements need, decided before you record its sources, and use those same slugs in each source's `data_categories_supported` for the data its pages show it supplies, adding a slug of your own only for data none of them names.
 
 Create per-source evaluation cards with: provider, description, license, pricing, API details, format, update frequency, coverage, data quality, compliance, SLA, integration effort, evaluation score.
 
@@ -452,7 +454,7 @@ Return ONLY a concise summary including:
 ## Toolchain
 
 - **Templates** — `.arckit/templates/datascout-template.md` (override at `.arckit/templates-custom/datascout-template.md`)
-- **Helpers** — `.arckit/scripts/bash/create-project.sh` · `.arckit/scripts/generate-document-id.mjs`
+- **Helpers** — `.arckit/scripts/bash/create-project.sh` · `.arckit/scripts/generate-document-id.mjs` · `.arckit/scripts/rubric-score.mjs` (scores)
 - **External tools** — `WebSearch` · `WebFetch` (no MCP)
 - **Related commands** — `$arckit-requirements` (input) · `$arckit-data-model` (downstream) · `$arckit-dpia` (downstream privacy assessment)
 

@@ -190,6 +190,10 @@ Construct WebFetch URLs as: `https://github.com/{org}/{repo}`
 
 For repos with particularly relevant READMEs, also fetch `https://raw.githubusercontent.com/{org}/{repo}/main/README.md` to get the full README content.
 
+### Step 8b: Score the results
+
+So the ranking comes out the same on every run, record each repository you assessed as a `RepoRecord` from `.arckit/schemas/gov-repo-handoff.schema.json` (facts only; leave out what you couldn't find), in one payload per query variation with `bucket_type: "query-variation"` and its `match_rank` in that variation. Save them as the input the header of `.arckit/scripts/gov-repo-measure.mjs` describes (`"command": "gov-code-search"`), at `.arckit/tmp/gov-repo-measure-{YYYYMMDDHHMMSS}.json` (never under `projects/`), and run `node .arckit/scripts/gov-repo-measure.mjs <that file>`; afterwards delete it with `node .arckit/scripts/gov-repo-measure.mjs --clean <that file>`. The report's scores, High/Medium/Low bands, ranks, score breakdowns and counted patterns are the ones it prints; Step 7 only chose what to look at closely. If the file can't be written or the script can't run, score by hand by `.arckit/schemas/scoring-rubrics/gov-code-search-generic.yaml` and say in the report that the scores were not machine-checked.
+
 ### Step 9: Identify Code Patterns
 
 Across all high-relevance results, identify recurring patterns:
@@ -301,7 +305,7 @@ Return ONLY a concise summary including:
 ## Toolchain
 
 - **Templates** — `.arckit/templates/gov-code-search-template.md` (override at `.arckit/templates-custom/gov-code-search-template.md`)
-- **Helpers** — `.arckit/scripts/bash/create-project.sh` · `.arckit/scripts/generate-document-id.mjs`
+- **Helpers** — `.arckit/scripts/bash/create-project.sh` · `.arckit/scripts/generate-document-id.mjs` · `.arckit/scripts/gov-repo-measure.mjs` (relevance scores and ranks)
 - **MCP server** — `govreposcrape` (`search_uk_gov_code` over 24,500+ UK government repositories)
 - **External tools** — `WebFetch` (deeper inspection of top hits)
 - **Related commands** — `/arckit:gov-reuse` (capability-driven reuse) · `/arckit:gov-landscape` (domain landscape)

@@ -1,8 +1,10 @@
 # Quality Checklist
 
-Quality checks to verify before writing any ArcKit artifact to file.
-Run all **Common Checks** plus the relevant **Per-Type Checks** section for the artifact being generated.
-Fix any failures before proceeding to write.
+Before writing an artefact, check the draft against every **Common Check** and its type's **Per-Type Checks**. The Common Checks are mechanical: reading the draft settles each one, and no hook runs them. The Per-Type Checks need judgement.
+
+Always check the filename and look for secrets yourself: you can't tell which of ArcKit's hooks the runtime runs. Where they run, they are a backstop: they block a write with a bad filename or unregistered doc-type code, to a protected file, or holding a secret, and they add the Build Provenance block. If a write is blocked, fix what the reason names and write again.
+
+Fix any failures before writing.
 
 ## Common Checks
 
@@ -10,7 +12,7 @@ All artifacts must pass these 10 checks:
 
 1. **Document Control complete** -- All 14 standard fields populated (Document ID, Document Type, Project, Classification, Status, Version, Created Date, Last Modified, Review Cycle, Next Review Date, Owner, Reviewed By, Approved By, Distribution).
 2. **Document ID convention** -- Follows `ARC-{PROJECT_ID}-{TYPE}-v{VERSION}` pattern (e.g., `ARC-001-REQ-v1.0`). Multi-instance types include a sequence number (e.g., `ARC-001-ADR-001-v1.0`).
-3. **No placeholder text** -- No remaining `[PLACEHOLDER]`, `TODO`, `TBD`, `XXX`, or `YYYY-MM-DD` tokens. All fields contain real values.
+3. **No placeholder text** -- No remaining `[PLACEHOLDER]`, `TODO`, `TBD`, `XXX`, or `YYYY-MM-DD` tokens. All fields contain real values, `[PENDING]` where a person has still to decide (a reviewer, an approver), or `[PENDING: what is needed]` where information is still missing. Name each `[PENDING: ...]` in the closing summary.
 4. **Classification set** -- A valid value from the artefact's own classification ladder, which is fixed by the doc-type's regime rather than by whoever runs the command. Use the ladder already resolved when the `<!-- DOC-CONTROL-HEADER -->` marker was rendered: `templates/_partials/RENDERING.md` names it for every regime, hard-routed and fall-through alike, and its tables are checked against the doc-type registry in CI. Do not check against a ladder from a different regime -- a Canadian artefact is valid at `Protected B`, a French one at `Diffusion Restreinte`, neither of which appears in the UK ladder.
 5. **Status set** -- One of: DRAFT, IN_REVIEW, APPROVED, PUBLISHED, SUPERSEDED, ARCHIVED.
 6. **Revision History present** -- Table with columns: Version, Date, Author, Changes, Approved By, Approval Date. At least one row for the initial version.
@@ -27,6 +29,7 @@ All artifacts must pass these 10 checks:
 - NFR categories use proper sub-prefixes (NFR-P-xxx Performance, NFR-SEC-xxx Security, NFR-A-xxx Availability, etc.)
 - Each requirement has a priority (MoSCoW) and rationale
 - Requirements are traceable to stakeholder goals or business drivers
+- A requirement cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 
 ### ADR -- Architecture Decision Record
 
@@ -34,6 +37,7 @@ All artifacts must pass these 10 checks:
 - Context, Decision, and Consequences sections are all present and substantive
 - Alternatives considered with pros/cons for each option
 - Links to related ADRs included if superseding or related
+- A decision or decision driver cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 
 ### RSCH -- Research
 
@@ -52,6 +56,7 @@ All artifacts must pass these 10 checks:
 - Preferred way forward (the preferred option, from OBC stage) clearly identified with rationale
 - Executive Summary opens with the Go/No-Go recommendation and the recommended option, and every figure in it appears in the five cases
 - Every option in the options appraisal, including business as usual (BAU) and rejected options, has its own costs, benefits, **Risks** and pros/cons
+- A driver or benefit cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 
 ### STKE -- Stakeholder Analysis
 
@@ -59,6 +64,7 @@ All artifacts must pass these 10 checks:
 - RACI matrix included for key deliverables
 - Communication plan with frequency and channel per stakeholder
 - Influence strategy defined for key stakeholders
+- A driver, goal or decision cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 
 ### RISK -- Risk Register
 
@@ -66,6 +72,7 @@ All artifacts must pass these 10 checks:
 - Each risk has likelihood, impact, and overall risk score
 - Mitigation strategies defined with named owners and target dates
 - Residual risk assessed after mitigations applied
+- A risk cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 
 ### DATA -- Data Model
 
@@ -84,7 +91,7 @@ All artifacts must pass these 10 checks:
 - Mandatory caveat line present verbatim: `Awarded value is not actual spend; figures are for market context and benchmarking, not the costed Economic Case.`
 - Every supplier entry and benchmark figure carries a `notice_url` citation (e.g., `[TNDR-C1]`) traceable to the Document Register
 - `Data current as of <ISO datetime>` is stamped (or the freshness-unavailable note is present when the status endpoint was unreachable at fetch time)
-- Concentration flag (`HIGH` / `MEDIUM` / `LOW`) matches the top-1 / top-3 rule: `HIGH` if top-1 share > 50% or top-3 share > 80%; `MEDIUM` if top-3 share > 60%; otherwise `LOW`
+- Concentration flag (`HIGH` / `MEDIUM` / `LOW`) matches the top-1 / top-3 rule: `HIGH` if top-1 share > 50% or top-3 share > 80%; `MEDIUM` if top-3 share > 60%; otherwise `LOW`. `NOT MEASURED` when the shares aren't known, never `LOW`
 - OGL v3.0 attribution line present: `Contains public sector information licensed under the Open Government Licence v3.0.`
 
 ### AWRS -- AWS Research
@@ -198,6 +205,7 @@ All artifacts must pass these 10 checks:
 - Privacy risks assessed with likelihood and severity
 - Mitigation measures proposed for each identified risk
 - DPO consultation requirements noted
+- A privacy risk cited only to unverified sources (`citation-instructions.md`) carries the `**Needs confirmation**` line with a stakeholder role
 - Where the project has AAGR, AAOV or AAGI documents: section 15.4 fills or flags all nine agent-sourced fields, every tool, sub-agent and model-provider flow appears in the processing flows, and every external recipient in those flows is in the processor and sub-processor table
 - Where an agent takes a significant decision based solely on automated processing, the human intervention point and the route to contest it are named
 - Every regulatory or ICO statement in section 15.4 carries a provenance label (Enacted / Official guidance / Proposal / Commentary)
@@ -1683,7 +1691,7 @@ All artifacts must pass these 10 checks:
 - Rival suppliers ranked by awarded-value share with award counts and key buyers
 - The mandatory awarded-value caveat present — figures are awarded contract value, not actual spend
 - On a supplier-focus run the focal supplier is pulled out of the set with its awarded value, award count and share; on a capability-focus run the head-to-head section renders explicitly not-applicable rather than being omitted
-- Concentration reported as top-1 and top-3 share with a HIGH / MEDIUM / LOW flag, and the flag consistent with the shares it is derived from
+- Concentration reported as top-1 and top-3 share with a HIGH / MEDIUM / LOW flag, and the flag consistent with the shares it is derived from (`NOT MEASURED` when the shares aren't known, never `LOW`)
 - Every representative notice carries its `notice_url`
 - Data freshness and source health reported, or a freshness-unavailable note given rather than silence
 - Per-rival buyer relationships and recent wins present for each rival in the set

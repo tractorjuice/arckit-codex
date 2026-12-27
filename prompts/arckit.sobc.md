@@ -27,11 +27,11 @@ $ARGUMENTS
 
 > **Note**: Before generating, scan `projects/` for existing project directories. For each project, list all `ARC-*.md` artifacts, check `external/` for reference documents, and check `000-global/` for cross-project policies. If no external docs exist but they would improve output, ask the user.
 
-This command creates a **Strategic Outline Business Case (SOBC)** following HM Treasury Green Book 5-case model. This is a high-level justification done BEFORE detailed requirements to secure approval and funding.
+This command creates a **Strategic Outline Business Case (SOBC)** following HM Treasury Green Book 5-case model. This is a high-level justification done before detailed requirements to secure approval and funding.
 
 **When to use this:**
 
-- **After**: `/arckit:stakeholders` (MANDATORY - SOBC must link to stakeholder goals)
+- **After**: `/arckit:stakeholders` (required: see step 1)
 - **Usually before**: `/arckit:requirements` (SOBC justifies whether to proceed with detailed requirements). Where requirements already exist, for example in a bulk build (`/arckit:build` recipes build REQ first) or a refresh, read them to sharpen the cost estimates; they are an OPTIONAL input below, never a reason to stop
 - **Purpose**: Secure executive approval and funding to proceed to next stage
 
@@ -41,8 +41,8 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
 
    **MANDATORY** (warn if missing):
    - **STKE** (Stakeholder Analysis) in `projects/{project}/`
-     - Extract: ALL stakeholder goals (become benefits), drivers (explain WHY needed), conflicts (become risks/mitigations), outcomes (become success criteria)
-     - If missing: STOP and warn user to run `/arckit:stakeholders` first — every SOBC benefit MUST trace to a stakeholder goal
+     - Extract: every stakeholder goal (each becomes a benefit), drivers (why the project is needed), conflicts (risks and mitigations) and outcomes (success criteria). Every benefit in the SOBC must trace to a stakeholder goal
+     - If missing: stop, and tell the user: "SOBC requires stakeholder analysis to link benefits to stakeholder goals. Please run `/arckit:stakeholders` first."
 
    **RECOMMENDED** (read if available, note if missing):
    - **PRIN** (Architecture Principles, in `projects/000-global/`)
@@ -61,7 +61,7 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
      - Extract: Timeline, phasing for Commercial Case delivery schedule
    - **TNDR** (Procurement Market Intelligence) at `projects/{project}/research/ARC-{P}-TNDR-*.md`
      - If found: extract the **median award value** and award count as a market-context benchmark for the Economic Case options analysis — e.g. to sanity-check an option's Rough Order of Magnitude cost against what comparable work has been awarded for in the market
-     - **Critical:** awarded value is NOT actual spend and must NOT be used as the costed figure; cite it as market context and market view only, with that caveat stated explicitly whenever the figure appears
+     - Awarded value is not actual spend: never use it as the costed figure. Cite it as market context only, and state that caveat wherever the figure appears
      - If no TNDR artefact exists, skip silently
 
 2. **Understand the request**: The user may be:
@@ -76,20 +76,14 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
    - Read any **enterprise standards** in `projects/000-global/external/` — extract enterprise investment frameworks, strategic business plans, cross-project portfolio investment context
    - If no external docs exist but they would improve the business case, ask: "Do you have any budget documents, financial forecasts, or market research? I can read PDFs directly. Place them in `projects/{project-dir}/external/` and re-run, or skip."
    - **Citation traceability**: When referencing content from external documents, follow the citation instructions in `.arckit/references/citation-instructions.md`. Place inline citation markers (e.g., `[PP-C1]`) next to findings informed by source documents and populate the "External References" section in the template.
+   - **Unverified sources** (citation instructions, "Unverified Sources"): give each meeting transcript, AI summary or unconfirmed notes an unverified Type, and add the `**Needs confirmation**` line to each driver or benefit cited only to such sources, naming the stakeholder role who should confirm it. Confirm each mark you suggested from a cue with the `Source` question in step 5. Before suggesting marks, read the Document Register of the latest `projects/{project-dir}/ARC-{PROJECT_ID}-SOBC-v*.md`, if one exists: where a row's Type ends `(confirmed)`, keep that Type for the same file (match Filename and Source Location, never Doc ID), and don't suggest or ask about it again.
 
 4. **Determine project context**:
    - If user mentions "UK Government", "public sector", "department", "ministry" → Use full Green Book format
    - Otherwise → Use Green Book structure but adapt language for private sector
    - Check stakeholder analysis for government-specific stakeholders (Minister, Permanent Secretary, Treasury, NAO)
 
-5. **Read stakeholder analysis carefully**:
-   - Extract ALL stakeholder goals (these become benefits!)
-   - Extract stakeholder drivers (these explain WHY project needed)
-   - Extract conflicts (these become risks/mitigations)
-   - Extract outcomes (these become success criteria)
-   - Note: EVERY benefit in SOBC MUST trace to a stakeholder goal
-
-6. **Interactive Configuration**:
+5. **Interactive Configuration**:
 
    Before generating the SOBC, ask the user for appraisal preferences. **Skip any question the user has already answered in their arguments.**
 
@@ -110,9 +104,14 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
    - **Semi-quantitative**: ROM costs with quantified key benefits and basic NPV — when some financial data is available
    - **Full quantitative**: Detailed costs, quantified benefits, NPV, BCR, sensitivity analysis — typically for OBC/FBC stage, but may be required for large investments
 
+   **Question 3** — header: `Source`, multiSelect: false. Only for a source given a suggested mark from a cue: one question per source while the call has room (four questions in all); the rest keep the suggestion.
+   > "Has anyone who was there checked `{filename}`?"
+   - **{suggested Type} (Recommended)**: nobody has checked it
+   - **Confirmed**: someone who was there has checked it, which you write as the Type with `(confirmed)`, e.g. `Transcript (confirmed)`
+
    Apply the user's selections: the option count determines how many alternatives are analyzed in Part B (Economic Case). The appraisal depth determines the level of financial detail, whether NPV/BCR calculations are included, and whether sensitivity analysis is performed.
 
-7. **Generate comprehensive SOBC**:
+6. **Generate comprehensive SOBC**:
 
    **Read the template** (with user override support):
    - **First**, check if `.arckit/templates-custom/sobc-template.md` exists in the project root
@@ -128,14 +127,14 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
    - **Problem Statement**: What's broken? (from stakeholder pain points)
    - **Strategic Fit**: How does this align with organizational strategy?
    - **Stakeholder Drivers**: Map to stakeholder analysis
-     - Link EACH driver to strategic imperative
+     - Link each driver to a strategic imperative
      - Show intensity (CRITICAL/HIGH/MEDIUM)
    - **Scope**: What's in/out of scope (high-level)
    - **Dependencies**: What else must happen?
    - **Why Now?**: Urgency and opportunity cost
 
    **B. Economic Case**:
-   - **Options Analysis** (CRITICAL) — the shortlist HM Treasury's business case guidance and the Green Book set out (around five options):
+   - **Options Analysis** — the shortlist HM Treasury's business case guidance and the Green Book set out (around five options):
      - Option 0: Business as usual (BAU) — what happens if current arrangements continue and the proposal is not implemented. Always shortlisted, as the benchmark, whether or not it meets the objectives. BAU is not "do nothing": the organisation still acts, and BAU has its own costs, benefits and risks. Never label it "Do Nothing" or cost it at £0 by default
      - Option 1: Do minimum — the option that just meets the objectives and goes no further. Always shortlisted
      - Option 2: Preferred way forward — the option that appears best to meet the objectives and critical success factors and offer the best value for money (it may be the same as the do minimum)
@@ -143,13 +142,13 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
      - Option 4: Less ambitious preferred way forward — lower social benefits, with lower social costs or less risk; leave it out if the preferred way forward is the do minimum
      - Apart from BAU, do not shortlist an option that fails to meet the proposal's objectives
      - At SOC stage the shortlist leads to a **preferred way forward**; HM Treasury's **preferred option** is identified later, at OBC stage. The recommended option in this SOBC is the preferred way forward: do not call it the preferred option
-     - For EACH option, including BAU and any option you recommend rejecting:
+     - For every option, including BAU and any option you recommend rejecting:
        - High-level costs (rough order of magnitude)
        - Benefits delivered (% of stakeholder goals met)
        - Risks (its own **Risks** list: a rejected option still has risks, and they are part of why it is rejected)
        - Pros/cons
    - **Benefits Mapping**:
-     - Link EACH benefit to specific stakeholder goal from ARC-{PROJECT_ID}-STKE-v*.md
+     - Link each benefit to a specific stakeholder goal from ARC-{PROJECT_ID}-STKE-v*.md
      - Quantify where possible (use stakeholder outcomes for metrics)
      - Categorize: FINANCIAL | OPERATIONAL | STRATEGIC | COMPLIANCE | RISK
    - **Cost Estimates** (high-level):
@@ -213,7 +212,7 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
      - Mitigation strategies
      - Risk owners (from stakeholder RACI)
 
-8. **Ensure complete traceability**:
+7. **Ensure complete traceability**:
 
    Every element must link back to stakeholder analysis:
 
@@ -226,7 +225,7 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
              → Success Criterion: CFO Outcome O-1 measured monthly
    ```
 
-9. **Include decision framework**:
+8. **Include decision framework**:
    - **Executive Summary opens with the verdict**: the Go/No-Go recommendation and the recommended option come first, then the rationale, then context, costs and risks, as `.arckit/references/executive-summary-pattern.md` sets out. Every figure in the summary already appears in the five cases.
    - **Recommendation**: Which option to proceed with?
    - **Rationale**: Why this option? (reference stakeholder goals met)
@@ -235,9 +234,7 @@ This command creates a **Strategic Outline Business Case (SOBC)** following HM T
      - Typically: `/arckit:requirements` to define detailed requirements
      - Then: the Outline Business Case (OBC, HM Treasury Stage 2) with refined costs. ArcKit has no OBC command, so name the OBC as a next step without suggesting a command for it
 
-**CRITICAL - Auto-Populate Document Control Fields**:
-
-Before completing the document, populate ALL document control fields in the header:
+9. **Populate Document Control**: give every field in the header a value before you write.
 
 ### Step 0: Detect Version
 
@@ -267,46 +264,17 @@ Follow `.arckit/references/version-detection.md` for `ARC-{PROJECT_ID}-SOBC-v*.m
 - `[REVIEWED_BY]` → Who will review? (mark as "PENDING" if not yet reviewed)
 - `[APPROVED_BY]` → Who must approve? (mark as "PENDING" if not yet approved)
 
-10. **Write the output**:
-
-- Create or update `projects/NNN-project-name/ARC-{PROJECT_ID}-SOBC-v${VERSION}.md`
-- Use project directory structure (create if doesn't exist)
-- File name pattern: `ARC-{PROJECT_ID}-SOBC-v{VERSION}.md`
-- ArcKit has no OBC or FBC doc-type: never write an `ARC-{PROJECT_ID}-OBC-*` or `ARC-{PROJECT_ID}-FBC-*` file (the filename hook blocks unregistered codes). A refreshed business case is a new SOBC version
-
-11. **Use appropriate language**:
+10. **Use appropriate language**:
 
 - **UK Government**: Use Green Book terminology (intervention, public value, social costs and benefits, value for money, business as usual)
 - **Private Sector**: Adapt to commercial language (investment, shareholder value, competitive advantage)
 - **Always**: Link to stakeholder analysis for credibility
 
-12. **Flag uncertainties**:
+11. **Flag uncertainties**:
     - Mark estimates as "Rough Order of Magnitude (ROM)"
     - Flag where more analysis needed
     - Note dependencies on external factors
     - Recommend sensitivity analysis for key assumptions
-
-## Output Format
-
-Provide:
-
-1. **Location**: `projects/NNN-project-name/ARC-{PROJECT_ID}-SOBC-v{VERSION}.md`
-2. **Summary**:
-   - "Created Strategic Outline Business Case (SOBC) for [project name]"
-   - "Analyzed [X] options against [Y] stakeholder goals"
-   - "Recommended: Option [X] - [name]"
-   - "Estimated investment: £[X]M over 3 years"
-   - "Expected benefits: £[X]M over 3 years from [stakeholder goals]"
-   - "Payback period: [X] months"
-   - "Business case stage: SOBC (HM Treasury Stage 1, Strategic Outline Case)"
-3. **Next steps**:
-   - "Present to [approving authority] for go/no-go decision"
-   - "If approved: Run `/arckit:requirements` to define detailed requirements"
-   - "Then: Outline Business Case (OBC, HM Treasury Stage 2) to appraise the shortlist in detail and identify the preferred option"
-   - "After procurement: Full Business Case (FBC, HM Treasury Stage 3) for the investment decision, before contracts are signed"
-4. **Traceability note**:
-   - "All [X] benefits traced to stakeholder goals in ARC-{PROJECT_ID}-STKE-v*.md"
-   - "All [Y] risks linked to stakeholder conflict analysis"
 
 ## Common Patterns
 
@@ -374,10 +342,7 @@ For UK Government/public sector projects, ensure:
 
 ## Error Handling
 
-If stakeholder analysis doesn't exist:
-
-- **DO NOT proceed** with SOBC
-- Tell user: "SOBC requires stakeholder analysis to link benefits to stakeholder goals. Please run `/arckit:stakeholders` first."
+If stakeholder analysis doesn't exist: stop, as step 1 says.
 
 If user wants detailed business case:
 
@@ -391,7 +356,7 @@ If project seems too small for full 5-case:
 
 ## Template Reference
 
-Use the template at `.arckit/templates/sobc-template.md` as the structure. Fill in with:
+Fill the template read in step 6 with:
 
 - Stakeholder analysis data (goals, drivers, outcomes, conflicts)
 - Architecture principles (strategic alignment)
@@ -401,31 +366,32 @@ Use the template at `.arckit/templates/sobc-template.md` as the structure. Fill 
 
 ## Output Instructions
 
-**CRITICAL - Token Efficiency**:
+Save the document once, to the file, and reply with a summary.
 
-Save the document once, to the file, and reply with a summary:
+### 1. Check the Draft
 
-### 1. Generate SOBC Document
+Read `.arckit/references/quality-checklist.md` and check the draft against the **Common Checks** plus the **SOBC** per-type checks. Fix what fails and check once more. If a check still fails, write the file anyway and name each failing check under "Checks still failing" in the summary. Don't loop.
 
-Create the comprehensive, executive-ready Strategic Outline Business Case following the 5-case model template structure.
+### 2. Write the File
 
-Before writing the file, read `.arckit/references/quality-checklist.md` and verify all **Common Checks** plus the **SOBC** per-type checks pass. Fix any failures before proceeding.
+Use the Write tool to create `projects/[PROJECT]/ARC-{PROJECT_ID}-SOBC-v${VERSION}.md`. Don't print the document in your reply: it is in the file, and printing it as well doubles the output.
 
-### 2. Write Directly to File
+ArcKit has no OBC or FBC doc-type: never write an `ARC-{PROJECT_ID}-OBC-*` or `ARC-{PROJECT_ID}-FBC-*` file (the filename hook blocks unregistered codes). A refreshed business case is a new SOBC version.
 
-**Use the Write tool** to create `projects/[PROJECT]/ARC-{PROJECT_ID}-SOBC-v${VERSION}.md` with the complete SOBC document.
-
-**DO NOT** output the full document in your response: it is in the file, and printing it as well doubles the output.
+**Done when**: the file is written and every benefit traces to a stakeholder goal (step 1), or each item that still falls short is named under "Checks still failing" in the summary.
 
 ### 3. Show Summary Only
 
-After writing the file, show ONLY a concise summary:
+After writing the file, show this summary and nothing else:
 
 ```markdown
 ## SOBC Complete ✅
 
+[If any check is still failing, use this heading instead: `## SOBC Written: [N] Checks Failing`]
+
 **Project**: [Project Name]
 **File Created**: `projects/[PROJECT]/ARC-{PROJECT_ID}-SOBC-v{VERSION}.md`
+**Business case stage**: SOBC (HM Treasury Stage 1, Strategic Outline Case)
 
 ### SOBC Summary
 
@@ -439,6 +405,7 @@ After writing the file, show ONLY a concise summary:
 - Preferred Option: [Option number and name]
 - NPV over [X] years: £[Amount]
 - BCR (Benefit-Cost Ratio): [Ratio]
+- Payback Period: [X] months
 - Key Benefits: [Top 3-5 benefits with £ values]
 
 **Commercial Case**:
@@ -476,25 +443,22 @@ After writing the file, show ONLY a concise summary:
 
 **Total Length**: [X] pages (ready for review by the approving authority)
 
+**Traceability**: [X] of [Y] stakeholder goals addressed; all [N] benefits traced to goals in `ARC-{PROJECT_ID}-STKE-v*.md`; [M] risks linked to the stakeholder conflict analysis
+
+**Needs Confirmation**: [N] drivers and benefits cited only to unverified sources, each with the role to confirm it (omit if none)
+
+**Assumptions**: [Each default taken, including each source mark that stood without an answer] (omit if none)
+
+**Checks still failing**: [None, or each checklist check that still fails after one fix]
+
 ### Next Steps
 
 - Review `ARC-{PROJECT_ID}-SOBC-v{VERSION}.md` for full SOBC document
 - Senior Responsible Owner (SRO) to submit it to the approving authority, after Gate Review 1 where it applies, and to HM Treasury if the Treasury Approvals Process applies
 - If approved, run `/arckit:requirements` to define detailed requirements
-- Then develop the Outline Business Case (OBC) with firmer costs
+- Then develop the Outline Business Case (OBC, HM Treasury Stage 2) to appraise the shortlist in detail and identify the preferred option
+- After procurement, the Full Business Case (FBC, HM Treasury Stage 3) is the investment decision, approved before contracts are signed
 ```
-
-**Statistics to Include**:
-
-- Number of options evaluated
-- NPV and BCR for preferred option
-- Total budget required
-- Timeline (start date - end date)
-- Number of stakeholder goals addressed
-- Number of critical success factors
-- Number of key risks identified
-
-Generate the SOBC now, write to file using Write tool, and show only the summary above.
 
 ## Important Notes
 
